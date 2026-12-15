@@ -59,6 +59,19 @@ and says why when it is not.
 Alone, every save goes straight to the main version. As a team, changes to the rulebook and the
 settings go through a pull request that a reviewer approves first.
 
+```mermaid
+flowchart TD
+    A["You ask to save your work"] --> B{"Secret in the files?"}
+    B -- yes --> X["Nothing is saved until the secret is removed"]
+    B -- no --> M{"Alone or as a team?"}
+    M -- alone --> D["Saved to the main version"]
+    M -- team --> C{"Is a changed file on the protected list?"}
+    C -- no --> D
+    C -- yes --> E["Sent as a pull request"]
+    E --> F["The reviewer approves"]
+    F --> D
+```
+
 To switch: type `/setup` and answer the question, or do it by hand: remove the `#` in front of the
 paths in `.claude/protected-paths` and name the reviewer in `.github/CODEOWNERS` (`* @their-github-name`).
 

@@ -7,7 +7,8 @@ allowed-tools: Bash(git revert --no-edit *) Bash(git switch -c *) Bash(git switc
 
 Undo: **$ARGUMENTS**
 
-Plain language, no git words in the reply, no raw output. The rules are in `AGENTS.md` § Saving work:
+No raw output. Plain language and no git words in the reply, unless `SOUL.md` says that technical
+terms and git words are welcome. The rules are in `AGENTS.md` § Saving work:
 `reset --hard`, `--force`, `rebase` and `--amend` are not options, even on request.
 
 Run every `git` and `gh` command through the Bash tool, on Windows too: this skill's permissions

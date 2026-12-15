@@ -10,7 +10,8 @@ Save and share the work on: **$ARGUMENTS**
 Run this only because the person asked, in this conversation, to save, commit, push or share work.
 Never start it on your own initiative, never as a follow-up to finishing a task.
 
-Talk plainly, never ask the person to run a git command, never paste raw git output. The rules are
+Talk plainly, unless `SOUL.md` says that technical terms and git words are welcome. Never ask the
+person to run a git command, never paste raw git output. The rules are
 in `AGENTS.md` § Saving work; the guard `.githooks/pre-commit` enforces part of them. If it refuses,
 follow its reason and say what happened in one sentence.
 

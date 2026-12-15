@@ -35,13 +35,37 @@ are written for it, so the person is not asked to approve raw commands.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
    in one line what came in. Otherwise do not pull: say why (unsaved changes, no remote, a refused pull)
    and offer `/share-work` for unsaved changes.
-3. **First run** (the `[FILL: ...]` markers are still in `AGENTS.md`). Ask, in one question box:
-   - what the project is for, and who the owner is;
-   - whether the person works alone or as a team (team: the reviewer's GitHub name). Team mode needs
-     the project on GitHub: with no remote, stay alone for now and say why;
-   - whether the default voice of `SOUL.md` fits, or how it should sound.
-   Then fill `AGENTS.md` § What this is and remove its "fills these lines" note, adjust `SOUL.md`,
-   and for a team: remove the `#` in front of the default paths in `.claude/protected-paths` and
+3. **First run** (the `[FILL: ...]` markers are still in `AGENTS.md`). Ask in two rounds, because
+   a free answer and a choice need different forms.
+   - **Facts, in plain words, no choice box.** Never invent options for a free answer. One short
+     message, then wait for the reply:
+     what the project is for, in a sentence or two;
+     what to call it (offer the folder's name);
+     who the owner is (offer the name the saves are signed with).
+   - **Choices, in one choice box.** Every option is a complete answer that can be applied as it
+     is. Never an option that only sends the person to "Other": the box offers that by itself.
+     - *Alone or as a team?* "Alone" (the default) or "As a team". Team mode needs the project on
+       GitHub: with no remote, do not ask, stay alone and say why. For a team, ask the reviewer's
+       GitHub name afterwards, in plain words.
+     - *How should the assistant sound?* Four proposals, the most a choice box shows. Each
+       carries its sample sentence, so the person can hear it:
+       "Plain and short" (the default in `SOUL.md`): "Saved your budget sheet. It is on GitHub now."
+       "Like a friend": "Budget sheet saved, and there's a copy on GitHub, so your laptop is now
+       free to fall in a lake. Want to tackle the travel costs next?"
+       "Brief and technical": "Committed and pushed features/budget/plan.md to main (1 file)."
+       "Caustic and unpleasant": "Fine. Budget sheet saved, copy on GitHub. Try not to break
+       anything before lunch."
+   Then fill `AGENTS.md` § What this is and remove its "fills these lines" note. For a voice other
+   than the default, rewrite in `SOUL.md` only what the choice changes, and keep the rest:
+   - every voice: `## Tone` and the formality sentence under `## Language`;
+   - friend and caustic: write in `## Tone` that the humour never replaces a fact and stops when
+     something failed or cannot be undone;
+   - caustic: also that the sarcasm teases and never insults the person, and that the work is
+     still done in full;
+   - technical: also the plain-words sentence under `## Who you are`; state there that technical
+     terms and git words are welcome, because the skills look for that sentence.
+
+   For a team: remove the `#` in front of the default paths in `.claude/protected-paths` and
    create `.github/CODEOWNERS` with the line `* @<reviewer>`. The switch takes effect from the next
    save, so this first setup still saves straight to `main`. Tell the owner the one step that is
    theirs, on GitHub: a ruleset on `main` that requires a pull request and a review from code

@@ -1,7 +1,7 @@
 #!/bin/sh
 # The guard: git runs it before every commit. Git is the only thing it needs.
-# Check 1 refuses secrets. Check 2 refuses a protected file on main (team mode).
-# The rules behind it: CLAUDE.md, sections "Never" and "Alone or as a team".
+# Check 1 refuses secrets and a stray CLAUDE.md. Check 2 refuses a protected file on main (team mode).
+# The rules behind it: AGENTS.md, sections "Never" and "Alone or as a team".
 
 # staged: files added or changed (check 1). changed: those plus deleted ones (check 2).
 staged=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)
@@ -19,6 +19,8 @@ while IFS= read -r f; do
   base=${f##*/}
   case "$base" in
     .env.example) ;;
+    CLAUDE.md|CLAUDE.local.md)
+      refuse "\"$f\" would make Claude Code ignore every AGENTS.md. The rulebook of this project is AGENTS.md: put the rule there." ;;
     .env|.env.*|*.pem|*.key|*.pfx|*.p12|*.kdbx|id_rsa*|id_ed25519*)
       refuse "\"$f\" looks like a secret file. Leave it out of the save and keep it on this computer only." ;;
   esac
@@ -27,6 +29,7 @@ while IFS= read -r f; do
   fi
   if git diff --cached -U0 -- "$f" | grep '^+' | grep -v '^+++' |
     grep -Eq -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e 'ghp_[A-Za-z0-9]{36}' \
+      -e 'github_pat_[A-Za-z0-9_]{22,}' -e 'xox[abprs]-[A-Za-z0-9-]{10,}' \
       -e 'sk-ant-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}'; then
     refuse "\"$f\" holds what looks like a private key or a token. Remove it from the file, then save again."
   fi
@@ -35,15 +38,19 @@ $staged
 EOF
 
 # 2. Team mode: on main, a protected file (changed or deleted) goes through a branch
-#    and a pull request.
+#    and a pull request. The list is read as last saved (HEAD), not as it sits in the
+#    folder, so a commit cannot switch its own protection off; switching team mode on
+#    takes effect from the next commit. Once a path is listed, the list itself is protected.
 branch=$(git symbolic-ref --short HEAD 2>/dev/null)
 [ "$branch" = main ] || [ "$branch" = master ] || exit 0
 list=.claude/protected-paths
-[ -f "$list" ] || exit 0
-paths=$(tr -d '\r' < "$list" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v -e '^#' -e '^$')
+paths=$(git show "HEAD:$list" 2>/dev/null | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v -e '^#' -e '^$')
 [ -z "$paths" ] && exit 0
 
 while IFS= read -r f; do
+  if [ "$f" = "$list" ]; then
+    refuse "\"$f\" is the team switch. Change it through a branch and a pull request (/share-work does that)."
+  fi
   while IFS= read -r p; do
     hit=
     case "$p" in

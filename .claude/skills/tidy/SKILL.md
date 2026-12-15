@@ -1,6 +1,6 @@
 ---
 name: tidy
-description: A read-only housekeeping pass over the project; proposes one action per file that needs one, then applies only what the owner accepts
+description: A read-only housekeeping pass over the project; proposes one action per file that needs one, then applies only what the owner accepts. Use when the person asks to tidy, clean up or do housekeeping.
 argument-hint: [optional folder to limit the pass, e.g. features/budget; empty = the whole project]
 ---
 
@@ -12,11 +12,11 @@ owner has answered.
 1. **List** the files: `git ls-files` (tracked) and `git ls-files --others --exclude-standard` (untracked).
 2. **Flag** what needs a look:
    - scratch names: `_v2`, ` copy`, `(1)`, `.bak`, `-old`;
-   - a file at the root or outside a feature that the folder map of `CLAUDE.md` does not name;
+   - a file at the root or outside a feature that the folder map of `AGENTS.md` does not name;
    - identical copies (the same `git hash-object` value);
-   - a feature folder without its `CLAUDE.md`;
-   - lessons that repeat each other, or that were already made a rule in a `CLAUDE.md`;
-   - a `CLAUDE.md` above about 150 lines.
+   - a feature folder without its `AGENTS.md`;
+   - lessons that repeat each other, or that were already made a rule in an `AGENTS.md`;
+   - an `AGENTS.md` above about 150 lines.
 3. **Propose** one numbered list, one row per file, each with one action: keep, rename, move, archive
    (to `features/_archive/`), delete. When the purpose of a file is unclear, propose keep and say so.
 4. **Ask** the owner to answer by number ("1 yes, 3 no, 4 move"). Read the accepted list back in words.

@@ -1,11 +1,15 @@
 ---
 name: setup
-description: Check this project's setup on this computer, sync it, and at the first run fill in what the project is; then say what to do next
+description: Check this project's setup on this computer, sync it, and at the first run fill in what the project is; then say what to do next. Use at the first run, on a new computer, or when the person asks whether everything is set up.
 argument-hint: (no arguments)
+allowed-tools: Bash(git init -b main) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *)
 ---
 
 The person may never have used git. Talk plainly, never ask them to run a git command or to edit
 a file, never show raw output: say what it means.
+
+Run every `git` and `gh` command through the Bash tool, on Windows too: this skill's permissions
+are written for it, so the person is not asked to approve raw commands.
 
 1. **Check.**
    - Git is installed (`git --version`) and this folder is a repository (`git rev-parse --is-inside-work-tree`).
@@ -14,18 +18,25 @@ a file, never show raw output: say what it means.
      (one harmless local setting that switches the guard on).
    - `git config user.name` and `git config user.email` are set. If not, ask the person for the name
      and e-mail to sign their saves with, then set them with `git config` (local, this folder only).
+   - No `CLAUDE.md` or `CLAUDE.local.md` anywhere in the project: one would make Claude Code ignore
+     every `AGENTS.md`. If there is one, report it and ask; do not delete it yourself.
    - `git remote -v`. If there is none, say that work is saved on this computer only until a GitHub
      repository is connected, and offer to explain how.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
    in one line what came in. Otherwise do not pull: say why (unsaved changes, no remote, a refused pull)
    and offer `/share-work` for unsaved changes.
-3. **First run** (the `[FILL: ...]` markers are still in `CLAUDE.md`). Ask, in one question box:
+3. **First run** (the `[FILL: ...]` markers are still in `AGENTS.md`). Ask, in one question box:
    - what the project is for, and who the owner is;
-   - whether the person works alone or as a team (team: the reviewer's GitHub name);
+   - whether the person works alone or as a team (team: the reviewer's GitHub name). Team mode needs
+     the project on GitHub: with no remote, stay alone for now and say why;
    - whether the default voice of `SOUL.md` fits, or how it should sound.
-   Then fill `CLAUDE.md` § What this is and remove its "fills these lines" note, adjust `SOUL.md`,
+   Then fill `AGENTS.md` § What this is and remove its "fills these lines" note, adjust `SOUL.md`,
    and for a team: remove the `#` in front of the default paths in `.claude/protected-paths` and
-   create `.github/CODEOWNERS` with the line `* @<reviewer>`. Show what changed in a few lines.
+   create `.github/CODEOWNERS` with the line `* @<reviewer>`. The switch takes effect from the next
+   save, so this first setup still saves straight to `main`. Tell the owner the one step that is
+   theirs, on GitHub: a ruleset on `main` that requires a pull request and a review from code
+   owners, plus push protection for secrets. Without the ruleset the review is a habit, not a rule.
+   Show what changed in a few lines.
 4. **Team mode only** (`.claude/protected-paths` lists a path): `gh auth status`. If not signed in,
    the sign-in is the one step the person does themselves: they type `gh auth login` in a terminal,
    the browser opens, they sign in to GitHub as themselves and type the short code shown. Say what

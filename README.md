@@ -14,7 +14,7 @@ before they are saved.
 
 ## What you need
 - **Git**
-- **Claude Code**
+- **Claude Code**, version 2.1.277 or later (the first that reads `AGENTS.md` by itself).
 - **The GitHub CLI** (`gh`), only when working as a team (for pull requests).
 
 ## What to type
@@ -34,7 +34,7 @@ Plain requests work too: "save my work on the budget", "undo my last change".
 
 ```
 README.md            this page
-CLAUDE.md            the rulebook the assistant follows
+AGENTS.md            the rulebook the assistant follows
 SOUL.md              how the assistant speaks to you
 .claude/             settings, memory, the alone/team switch, the commands
 .githooks/           the guard that runs before every save
@@ -43,11 +43,14 @@ features/<name>/     your work, one folder per topic
 
 All work goes in a folder under `features/`. Nothing new goes at the top level.
 
+The rulebook is named `AGENTS.md`, the name most AI assistants read, so the project is not tied to
+one of them. Do not add a `CLAUDE.md`: Claude Code would then stop reading `AGENTS.md`.
+
 ## How memory works
 - Lessons that apply everywhere live in `.claude/lessons-learned.md`.
-- Lessons for one topic live in that feature's `CLAUDE.md`.
+- Lessons for one topic live in that feature's `AGENTS.md`.
 - Ideas not built yet live in `.claude/enhancements.md`.
-- The assistant proposes; you keep what you want with `/lesson`. Details: [CLAUDE.md](CLAUDE.md) § Memory.
+- The assistant proposes; you keep what you want with `/lesson`. Details: [AGENTS.md](AGENTS.md) § Memory.
 
 ## Alone or as a team
 Alone, every save goes straight to the main version. As a team, changes to the rulebook and the
@@ -56,8 +59,13 @@ settings go through a pull request that a reviewer approves first.
 To switch: type `/setup` and answer the question, or do it by hand: remove the `#` in front of the
 paths in `.claude/protected-paths` and name the reviewer in `.github/CODEOWNERS` (`* @their-github-name`).
 
+One step is yours, on GitHub: add a ruleset on `main` that requires a pull request and a review
+from code owners. Without it the review is a habit, not a rule: the guard only runs on each
+person's own computer. Switch on push protection too, so a secret that slips past the guard is
+stopped at GitHub.
+
 ## Make it yours
-- `CLAUDE.md` § What this is: the project, its purpose, the owner, who else works in it.
+- `AGENTS.md` § What this is: the project, its purpose, the owner, who else works in it.
 - `SOUL.md`: how the assistant should speak to you.
 
 Everything else can stay as it is.

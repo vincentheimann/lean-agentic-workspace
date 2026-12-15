@@ -1,15 +1,9 @@
 {
+  "autoMemoryEnabled": false,
   "permissions": {
     "allow": [
-      "Bash(git status:*)",
-      "Bash(git log:*)",
-      "Bash(git diff:*)",
-      "Bash(git show:*)",
-      "Bash(git branch:*)",
-      "Bash(git remote:*)",
       "Bash(git fetch:*)",
       "Bash(git pull --ff-only:*)",
-      "Bash(git ls-files:*)",
       "Bash(gh pr view:*)",
       "Bash(gh pr list:*)",
       "Bash(gh auth status:*)"

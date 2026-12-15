@@ -1,4 +1,4 @@
-# CLAUDE.md: the rulebook of this project
+# AGENTS.md: the rulebook of this project
 
 ## What this is
 - **Project:** [FILL: project name]
@@ -9,35 +9,40 @@
 `/setup` fills these lines at the first run.
 
 ## Voice
-How the agents speak to the people of this project is in `SOUL.md`:
+How the agents speak to the people of this project is in `SOUL.md`. Read it before the first
+reply; the line below loads it by itself where the assistant supports that.
 
 @SOUL.md
 
-An agent added under `.claude/agents/` starts its file with one line: read `SOUL.md` first.
-
 ## Folder map
 ```
-README.md, CLAUDE.md, SOUL.md   entry point, this rulebook, the voice
+README.md, AGENTS.md, SOUL.md   entry point, this rulebook, the voice
 .claude/                        settings, memory, the alone/team switch, the skills
 .githooks/pre-commit            the guard that runs before every save
 features/<name>/                all the work, one folder per topic
 ```
 All work lives in a feature folder. Nothing new goes at the root.
 
+The rulebook is named `AGENTS.md` so that any assistant reads it. Never add a `CLAUDE.md` or a
+`CLAUDE.local.md`: Claude Code would then ignore every `AGENTS.md` of the project.
+
 ## Features
-One folder per topic under `features/`. Each has its own `CLAUDE.md` (scope, rules, `## Lessons`),
-read when a file of that feature is touched. How to add, switch off or archive one: `features/README.md`.
+One folder per topic under `features/`. Each has its own `AGENTS.md` (scope, rules, `## Lessons`):
+read it before touching a file of that feature. How to add, switch off or archive one:
+`features/README.md`.
 
 ## Memory
 Three places:
-- `.claude/lessons-learned.md`: lessons that apply everywhere, always loaded.
+- `.claude/lessons-learned.md`: lessons that apply everywhere. Read it at the start of every
+  session; the last line of this file loads it by itself where the assistant supports that.
 - a feature's `## Lessons`: lessons that apply only there.
 - `.claude/enhancements.md`: ideas not built yet.
 
 An agent proposes with a `📌 Proposed lesson:` or `📌 Proposed enhancement:` block and never edits
-memory itself; a human files it with `/lesson`. One lesson = one dated bullet, rule first. When a
-lesson hardens into a rule, it moves into this file or the feature's `CLAUDE.md`, with who decided
-and the date, and the lesson is deleted. There is no separate decisions file.
+memory itself; a human files it with `/lesson`. When the person corrects you, or the same mistake
+comes up twice, propose a lesson before the task ends. One lesson = one dated bullet, rule first.
+When a lesson hardens into a rule, it moves into this file or the feature's `AGENTS.md`, with who
+decided and the date, and the lesson is deleted. There is no separate decisions file.
 
 ## Saving work
 - The agent commits on request only (`/share-work` or "save my work on X"), never unasked.

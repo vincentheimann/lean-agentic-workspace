@@ -17,8 +17,10 @@ reply; the line below loads it by itself where the assistant supports that.
 ## Folder map
 ```
 README.md, AGENTS.md, SOUL.md   entry point, this rulebook, the voice
+LICENSE                         the licence of the template
 .claude/                        settings, memory, the alone/team switch, the skills
 .githooks/pre-commit            the guard that runs before every save
+.github/                        the reviewer list (team mode), the README's signature image
 features/<name>/                all the work, one folder per topic
 ```
 All work lives in a feature folder. Nothing new goes at the root.
@@ -48,8 +50,9 @@ decided and the date, and the lesson is deleted. There is no separate decisions 
 - The agent commits on request only (`/share-work` or "save my work on X"), never unasked.
 - One deliverable per commit. Message: `<type>: <area>: <what changed>`, types `feat`, `fix`,
   `docs`, `chore`, present tense.
-- Sync with `git pull --ff-only` only on a clean tree. A dirty tree, a refused pull or a conflict:
-  stop and ask.
+- Sync with `git pull --ff-only`. With unsaved work, sync only as the step right before saving it
+  (`/share-work` does this); otherwise wait for a clean tree. A refused pull or a conflict: stop
+  and ask.
 - Undo: `git restore <file>` for unsaved changes, `git revert` for a saved one (`/undo`).
 - Never `--force`, `reset --hard`, `rebase`, `--amend`, `--no-verify`.
 

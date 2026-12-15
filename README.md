@@ -36,6 +36,7 @@ Plain requests work too: "save my work on the budget", "undo my last change".
 README.md            this page
 AGENTS.md            the rulebook the assistant follows
 SOUL.md              how the assistant speaks to you
+LICENSE              the licence of the template
 .claude/             settings, memory, the alone/team switch, the commands
 .githooks/           the guard that runs before every save
 features/<name>/     your work, one folder per topic
@@ -71,3 +72,12 @@ stopped at GitHub.
 - `SOUL.md`: how the assistant should speak to you.
 
 Everything else can stay as it is.
+
+## Licence
+MIT, see [LICENSE](LICENSE). It covers the template's own files; what you write in your project
+stays yours. If you publish a project made from the template, keep the file.
+
+<p align="center">
+  <a href="https://heimvin.me"><img src=".github/signature.svg" width="48" alt="Yellow fingerprint, the mark of heimvin.me"></a><br>
+  Template by <a href="https://heimvin.me">Vincent Heimann</a>
+</p>

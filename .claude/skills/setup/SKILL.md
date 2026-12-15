@@ -1,8 +1,8 @@
 ---
 name: setup
-description: Check this project's setup on this computer, sync it, and at the first run fill in what the project is; then say what to do next. Use at the first run, on a new computer, or when the person asks whether everything is set up.
-argument-hint: (no arguments)
-allowed-tools: Bash(git init -b main) Bash(git add --chmod=+x .githooks/pre-commit) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *)
+description: Check this project's setup on this computer, sync it, and at the first run fill in what the project is; then say what to do next. Use at the first run, on a new computer, when something seems wrong, or when the person asks whether everything is set up or works.
+argument-hint: "[check = only look and report, change nothing; empty = the full setup]"
+allowed-tools: Bash(git init -b main) Bash(git add --chmod=+x .githooks/pre-commit) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *) Bash(sh .claude/skills/setup/try-guard.sh)
 ---
 
 The person may never have used git. Talk plainly, never ask them to run a git command or to edit
@@ -10,6 +10,10 @@ a file, never show raw output: say what it means.
 
 Run every `git` and `gh` command through the Bash tool, on Windows too: this skill's permissions
 are written for it, so the person is not asked to approve raw commands.
+
+Mode: **$ARGUMENTS**. With `check`, only look: do step 1 and the sign-in check of step 4, skip
+steps 2 and 3, repair nothing and ask nothing. Where a step says to set, add or ask, report it as
+something `/setup` can fix. Empty = every step.
 
 1. **Check.**
    - Git is installed (`git --version`) and this folder is a repository (`git rev-parse --is-inside-work-tree`).
@@ -20,6 +24,9 @@ are written for it, so the person is not asked to approve raw commands.
      Anything else (a folder copied on Windows loses the flag): `git add --chmod=+x .githooks/pre-commit`,
      and say that this repair needs saving with `/share-work`. Without the flag the guard is silently
      skipped on Mac and Linux.
+   - The guard really refuses: `sh .claude/skills/setup/try-guard.sh`. It tries two saves in a
+     throwaway folder, never in the project, and prints `OK` or `FAILED` with the reason. On
+     `FAILED`, say first that saves are not protected, or are blocked, until this is fixed.
    - `git config user.name` and `git config user.email` are set. If not, ask the person for the name
      and e-mail to sign their saves with, then set them with `git config` (local, this folder only).
    - No `CLAUDE.md` or `CLAUDE.local.md` anywhere in the project: one would make Claude Code ignore
@@ -30,6 +37,12 @@ are written for it, so the person is not asked to approve raw commands.
      than 2.1.277, or the "Project instructions" setting limited to `CLAUDE.md`. Report what you
      found and change nothing outside this folder. For the rest of this session, read `AGENTS.md`
      yourself and follow it.
+   - The safety settings are intact: `.claude/settings.json` is valid JSON, `autoMemoryEnabled` is
+     `false`, and `permissions.deny` blocks, for both `Bash` and `PowerShell`, every command that
+     `AGENTS.md` § Saving work says never to use. Report what is missing.
+   - Team mode only (`.claude/protected-paths` lists a path): `.github/CODEOWNERS` exists and names
+     a real reviewer on a line that is not a comment, not the `@<reviewer>` placeholder. If not, say
+     that no reviewer is asked automatically, and offer to add the name through `/share-work`.
    - `git remote -v`. If there is none, say that work is saved on this computer only until a GitHub
      repository is connected, and offer to explain how.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
@@ -79,5 +92,8 @@ are written for it, so the person is not asked to approve raw commands.
 5. **Do not** change `.claude/settings.json` or `.githooks/pre-commit` to make a check pass: report it.
    The executable flag in step 1 is the one repair allowed.
 
-Finish with a plain report, five lines at most: what works, what is missing, what to type next
+Finish with a short checklist, one line per topic: saves (git, name and e-mail), guard, rulebook,
+safety settings, GitHub, and team when it is on. Start each line with **OK**, **Repaired** or
+**Needs you**, and add a reason only when it is not OK. Never write OK for a check that did not
+run: say that it did not. Then one line on what to type next
 (`/share-work` to save, `/undo` to take back, `/lesson` to remember, `/tidy` to clean up).

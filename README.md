@@ -24,7 +24,8 @@ another assistant can use them too: see [With another assistant](#with-another-a
 
 | Type | What happens |
 |---|---|
-| `/setup` | Checks this computer, gets the latest work, and at the first run sets up the project. |
+| `/setup` | Checks this computer, gets the latest work, and at the first run sets up the project. Run it again any time something seems wrong. |
+| `/setup check` | Only checks that everything works, and changes nothing. |
 | `/share-work` | Saves your work, and shares it when the project is on GitHub. |
 | `/undo` | Takes back a change safely. |
 | `/lesson` | Remembers a lesson or an idea for next time. |
@@ -49,8 +50,8 @@ All work goes in a folder under `features/`. Nothing new goes at the top level.
 
 The rulebook is named `AGENTS.md`, the name most AI assistants read, so the project is not tied to
 one of them. Do not add a `CLAUDE.md`: Claude Code would then stop reading `AGENTS.md`.
-If the assistant seems to ignore the rulebook, type `/setup`: it checks that `AGENTS.md` is loaded
-and says why when it is not.
+If the assistant seems to ignore the rulebook, type `/setup check`: it checks that `AGENTS.md`
+is loaded and looks for the cause when it is not.
 
 ## With another assistant
 Only Claude Code has been tested. The core does not depend on it:

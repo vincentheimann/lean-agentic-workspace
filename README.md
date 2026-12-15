@@ -1,9 +1,12 @@
 # Lean agentic workspace
 
-A starting point for any project you run with Claude Code, on your own or with a team.
+A starting point for any project you run with an AI assistant, on your own or with a team.
 It gives the assistant a short rulebook, a memory that stays tidy, one folder per topic, and a few
 commands so that nobody has to learn git. A small guard stops secrets and unreviewed changes
 before they are saved.
+
+Built and tested with Claude Code. The rulebook, the memory and the guard are plain files, so
+another assistant can use them too: see [With another assistant](#with-another-assistant).
 
 ## Start a new project
 1. On GitHub, click **Use this template** (or simply copy this folder).
@@ -14,7 +17,7 @@ before they are saved.
 
 ## What you need
 - **Git**
-- **Claude Code**, version 2.1.277 or later (the first that reads `AGENTS.md` by itself).
+- **An AI assistant.** Built and tested with Claude Code.
 - **The GitHub CLI** (`gh`), only when working as a team (for pull requests).
 
 ## What to type
@@ -48,6 +51,19 @@ The rulebook is named `AGENTS.md`, the name most AI assistants read, so the proj
 one of them. Do not add a `CLAUDE.md`: Claude Code would then stop reading `AGENTS.md`.
 If the assistant seems to ignore the rulebook, type `/setup`: it checks that `AGENTS.md` is loaded
 and says why when it is not.
+
+## With another assistant
+Only Claude Code has been tested. The core does not depend on it:
+
+| Part | Works with |
+|---|---|
+| The rulebook (`AGENTS.md`), the voice (`SOUL.md`), the memory files, the feature folders | Any assistant that reads `AGENTS.md`: they are plain text. |
+| The guard (`.githooks/`) | No assistant needed: it only needs git. |
+| The five commands (`.claude/skills/`) | Written in the open [Agent Skills](https://agentskills.io) format, but kept where Claude Code looks for them. Another assistant may need to be pointed at that folder. |
+| Permissions and the automatic-memory switch (`.claude/settings.json`) | Claude Code only. |
+
+If your assistant does not run `/setup`, switch the guard on once by hand:
+`git config core.hooksPath .githooks`.
 
 ## How memory works
 - Lessons that apply everywhere live in `.claude/lessons-learned.md`.

@@ -1,12 +1,10 @@
 # AGENTS.md: the rulebook of this project
 
 ## What this is
-- **Project:** [FILL: project name]
-- **Purpose:** [FILL: what this project is for, in one or two sentences]
-- **Owner:** [FILL: the owner's name]
-- **Who else works in it:** [FILL: names and roles, or "no one, the owner works alone"]
-
-`/setup` fills these lines at the first run.
+- **Project:** personnal-workspace
+- **Purpose:** Personal assistant for the owner's daily work.
+- **Owner:** vincentheimann
+- **Who else works in it:** no one, the owner works alone
 
 ## Voice
 How the agents speak to the people of this project is in `SOUL.md`. Read it before the first

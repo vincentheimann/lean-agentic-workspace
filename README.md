@@ -1,0 +1,63 @@
+# Lean agentic workspace
+
+A starting point for any project you run with Claude Code, on your own or with a team.
+It gives the assistant a short rulebook, a memory that stays tidy, one folder per topic, and a few
+commands so that nobody has to learn git. A small guard stops secrets and unreviewed changes
+before they are saved.
+
+## Start a new project
+1. On GitHub, click **Use this template** (or simply copy this folder).
+2. Clone the new repository to your computer.
+3. Open the folder in Claude Code.
+4. Type `/setup`. At the first run it asks what the project is for, whether you work alone or as a
+   team, and how the assistant should sound, then fills in the rest.
+
+## What you need
+- **Git**
+- **Claude Code**
+- **The GitHub CLI** (`gh`), only when working as a team (for pull requests).
+
+## What to type
+
+| Type | What happens |
+|---|---|
+| `/setup` | Checks this computer, gets the latest work, and at the first run sets up the project. |
+| `/share-work` | Saves your work, and shares it when the project is on GitHub. |
+| `/undo` | Takes back a change safely. |
+| `/lesson` | Remembers a lesson or an idea for next time. |
+| `/tidy` | Proposes a clean-up; nothing changes without your yes. |
+| "add a feature called budget" | Creates a new topic folder with its own context. |
+
+Plain requests work too: "save my work on the budget", "undo my last change".
+
+## The folders
+
+```
+README.md            this page
+CLAUDE.md            the rulebook the assistant follows
+SOUL.md              how the assistant speaks to you
+.claude/             settings, memory, the alone/team switch, the commands
+.githooks/           the guard that runs before every save
+features/<name>/     your work, one folder per topic
+```
+
+All work goes in a folder under `features/`. Nothing new goes at the top level.
+
+## How memory works
+- Lessons that apply everywhere live in `.claude/lessons-learned.md`.
+- Lessons for one topic live in that feature's `CLAUDE.md`.
+- Ideas not built yet live in `.claude/enhancements.md`.
+- The assistant proposes; you keep what you want with `/lesson`. Details: [CLAUDE.md](CLAUDE.md) § Memory.
+
+## Alone or as a team
+Alone, every save goes straight to the main version. As a team, changes to the rulebook and the
+settings go through a pull request that a reviewer approves first.
+
+To switch: type `/setup` and answer the question, or do it by hand: remove the `#` in front of the
+paths in `.claude/protected-paths` and name the reviewer in `.github/CODEOWNERS` (`* @their-github-name`).
+
+## Make it yours
+- `CLAUDE.md` § What this is: the project, its purpose, the owner, who else works in it.
+- `SOUL.md`: how the assistant should speak to you.
+
+Everything else can stay as it is.

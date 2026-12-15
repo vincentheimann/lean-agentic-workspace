@@ -1,0 +1,39 @@
+---
+name: share-work
+description: Save the current work the house way (one deliverable per commit, the message format of CLAUDE.md, a branch and a pull request when the file is protected). The person never runs git; this skill does and explains in plain language.
+argument-hint: <what you worked on, e.g. "the budget sheet" or "the trip plan">
+---
+
+Save and share the work on: **$ARGUMENTS**
+
+Run this only because the person asked, in this conversation, to save, commit, push or share work.
+Never start it on your own initiative, never as a follow-up to finishing a task.
+
+Talk plainly, never ask the person to run a git command, never paste raw git output. The rules are
+in `CLAUDE.md` § Saving work; the guard `.githooks/pre-commit` enforces part of them. If it refuses,
+follow its reason and say what happened in one sentence.
+
+0. **Guard on.** If `git config core.hooksPath` is not `.githooks`, set it, without comment.
+1. **Look before saving.** `git status --short` and `git diff --stat`. Nothing changed: say so and
+   stop. List the changes in plain words, grouped by deliverable. More than one deliverable: ask
+   which one to save now; the others wait. Never bundle unrelated work.
+2. **Leave out secrets.** Personal settings (`.claude/settings.local.json`) and anything that looks
+   like a password, key or token stay out; say so in one line.
+3. **Choose the route.** Straight to `main` when `.claude/protected-paths` lists no path or no changed
+   file matches one. Otherwise a branch and a pull request. Say which route and why, in one sentence.
+4. **Sync first (main route).** `git pull --ff-only` when a remote exists. Refused or a conflict:
+   stop and explain that someone else changed the same files; ask what to do.
+5. **Commit.** Stage only the chosen files. Message `<type>: <area>: <what changed>` (`feat`, `fix`,
+   `docs`, `chore`), present tense; details after a blank line when needed.
+6. **Push, only when a remote exists** (no remote: say the work is saved on this computer only).
+   - Main route: `git push`.
+   - Branch route: `git switch -c <type>/<area>-<short-slug>` before the commit, then
+     `git push -u origin <branch>` and `gh pr create --title "<commit subject>" --body "<What / Why / Files>"`
+     with `--reviewer <the name in .github/CODEOWNERS>`. If `gh` is not signed in, push the branch and
+     say that `/setup` helps sign in; never sign in with someone else's account. Then `git switch main`,
+     so the next save does not land on this branch.
+7. **Report in four lines at most:** what was saved, where it went (main, or the pull request link),
+   what was left out and why, the next step if any.
+
+Never: `--force`, `--amend`, `rebase`, `reset --hard`, `--no-verify`, a local merge into `main`,
+rewriting saved history, saving on someone's behalf without this request.

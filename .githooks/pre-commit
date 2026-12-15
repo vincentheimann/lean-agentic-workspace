@@ -1,0 +1,63 @@
+#!/bin/sh
+# The guard: git runs it before every commit. Git is the only thing it needs.
+# Check 1 refuses secrets. Check 2 refuses a protected file on main (team mode).
+# The rules behind it: CLAUDE.md, sections "Never" and "Alone or as a team".
+
+# staged: files added or changed (check 1). changed: those plus deleted ones (check 2).
+staged=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)
+changed=$(git -c core.quotePath=false diff --cached --name-only --no-renames)
+[ -z "$changed" ] && exit 0
+
+refuse() {
+  echo "Commit refused: $1" >&2
+  exit 1
+}
+
+# 1. Secrets: first by file name, then by what an added line holds.
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  base=${f##*/}
+  case "$base" in
+    .env.example) ;;
+    .env|.env.*|*.pem|*.key|*.pfx|*.p12|*.kdbx|id_rsa*|id_ed25519*)
+      refuse "\"$f\" looks like a secret file. Leave it out of the save and keep it on this computer only." ;;
+  esac
+  if [ "$f" = ".claude/settings.local.json" ]; then
+    refuse "\"$f\" holds personal settings. Leave it out of the save."
+  fi
+  if git diff --cached -U0 -- "$f" | grep '^+' | grep -v '^+++' |
+    grep -Eq -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e 'ghp_[A-Za-z0-9]{36}' \
+      -e 'sk-ant-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}'; then
+    refuse "\"$f\" holds what looks like a private key or a token. Remove it from the file, then save again."
+  fi
+done <<EOF
+$staged
+EOF
+
+# 2. Team mode: on main, a protected file (changed or deleted) goes through a branch
+#    and a pull request.
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+[ "$branch" = main ] || [ "$branch" = master ] || exit 0
+list=.claude/protected-paths
+[ -f "$list" ] || exit 0
+paths=$(tr -d '\r' < "$list" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v -e '^#' -e '^$')
+[ -z "$paths" ] && exit 0
+
+while IFS= read -r f; do
+  while IFS= read -r p; do
+    hit=
+    case "$p" in
+      */) case "$f" in "$p"*) hit=1 ;; esac ;;
+      *) [ "$f" = "$p" ] && hit=1 ;;
+    esac
+    if [ -n "$hit" ]; then
+      refuse "\"$f\" is protected. Save it through a branch and a pull request (/share-work does that)."
+    fi
+  done <<EOP
+$paths
+EOP
+done <<EOF
+$changed
+EOF
+
+exit 0

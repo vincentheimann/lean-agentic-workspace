@@ -1,0 +1,12 @@
+# The alone/team switch, read by the guard (.githooks/pre-commit).
+# No path listed below = alone: every save goes straight to main.
+# Paths listed = team: on main, a change to a listed path is refused; it goes through
+# a branch and a pull request to the reviewer named in .github/CODEOWNERS (/share-work does that).
+# Format: one path per line. A line ending with / protects a folder and everything in it;
+# any other line protects that exact file. Blank lines and lines starting with # are ignored.
+# Team defaults: remove the # in front of each line to switch them on.
+#CLAUDE.md
+#SOUL.md
+#.claude/
+#.githooks/
+#.github/

@@ -1,0 +1,27 @@
+---
+name: tidy
+description: A read-only housekeeping pass over the project; proposes one action per file that needs one, then applies only what the owner accepts
+argument-hint: [optional folder to limit the pass, e.g. features/budget; empty = the whole project]
+---
+
+Housekeeping pass. Scope: **$ARGUMENTS** (empty = the whole project).
+
+Run it here, in the main session: no agent, no report file. Read first; change nothing until the
+owner has answered.
+
+1. **List** the files: `git ls-files` (tracked) and `git ls-files --others --exclude-standard` (untracked).
+2. **Flag** what needs a look:
+   - scratch names: `_v2`, ` copy`, `(1)`, `.bak`, `-old`;
+   - a file at the root or outside a feature that the folder map of `CLAUDE.md` does not name;
+   - identical copies (the same `git hash-object` value);
+   - a feature folder without its `CLAUDE.md`;
+   - lessons that repeat each other, or that were already made a rule in a `CLAUDE.md`;
+   - a `CLAUDE.md` above about 150 lines.
+3. **Propose** one numbered list, one row per file, each with one action: keep, rename, move, archive
+   (to `features/_archive/`), delete. When the purpose of a file is unclear, propose keep and say so.
+4. **Ask** the owner to answer by number ("1 yes, 3 no, 4 move"). Read the accepted list back in words.
+5. **Apply** only what was accepted: `git mv` for a rename, a move or an archive (then fix the links
+   that pointed at the old path), `git rm` for a tracked delete. Nothing is deleted without a yes
+   for that row; an untracked file is only listed, never deleted by this skill.
+6. **Report** in three lines: what moved, what was removed, what stays open. Save only when the owner
+   asks (`/share-work`, as `chore: housekeeping: <what>`).

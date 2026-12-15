@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote:*)",
+      "Bash(git fetch:*)",
+      "Bash(git pull --ff-only:*)",
+      "Bash(git ls-files:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh auth status:*)"
+    ],
+    "deny": [
+      "Bash(git push*--force*)",
+      "Bash(git push* -f*)",
+      "Bash(git reset*--hard*)",
+      "Bash(git rebase *)",
+      "Bash(git commit*--amend*)",
+      "Bash(git commit -n *)",
+      "Bash(git *--no-verify*)",
+      "Bash(git filter-branch *)",
+      "Bash(git filter-repo *)",
+      "PowerShell(git push*--force*)",
+      "PowerShell(git push* -f*)",
+      "PowerShell(git reset*--hard*)",
+      "PowerShell(git rebase *)",
+      "PowerShell(git commit*--amend*)",
+      "PowerShell(git commit -n *)",
+      "PowerShell(git *--no-verify*)",
+      "PowerShell(git filter-branch *)",
+      "PowerShell(git filter-repo *)"
+    ]
+  }
+}

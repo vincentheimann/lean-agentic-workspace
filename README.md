@@ -45,6 +45,8 @@ All work goes in a folder under `features/`. Nothing new goes at the top level.
 
 The rulebook is named `AGENTS.md`, the name most AI assistants read, so the project is not tied to
 one of them. Do not add a `CLAUDE.md`: Claude Code would then stop reading `AGENTS.md`.
+If the assistant seems to ignore the rulebook, type `/setup`: it checks that `AGENTS.md` is loaded
+and says why when it is not.
 
 ## How memory works
 - Lessons that apply everywhere live in `.claude/lessons-learned.md`.

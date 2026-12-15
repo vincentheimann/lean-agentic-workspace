@@ -2,7 +2,7 @@
 name: setup
 description: Check this project's setup on this computer, sync it, and at the first run fill in what the project is; then say what to do next. Use at the first run, on a new computer, or when the person asks whether everything is set up.
 argument-hint: (no arguments)
-allowed-tools: Bash(git init -b main) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *)
+allowed-tools: Bash(git init -b main) Bash(git add --chmod=+x .githooks/pre-commit) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *)
 ---
 
 The person may never have used git. Talk plainly, never ask them to run a git command or to edit
@@ -16,10 +16,20 @@ are written for it, so the person is not asked to approve raw commands.
      A copied folder that is not one yet: `git init -b main`, and say so in one line.
    - `git config core.hooksPath` is `.githooks`. If not, set it: `git config core.hooksPath .githooks`
      (one harmless local setting that switches the guard on).
+   - The guard is saved as executable: `git ls-files -s .githooks/pre-commit` starts with `100755`.
+     Anything else (a folder copied on Windows loses the flag): `git add --chmod=+x .githooks/pre-commit`,
+     and say that this repair needs saving with `/share-work`. Without the flag the guard is silently
+     skipped on Mac and Linux.
    - `git config user.name` and `git config user.email` are set. If not, ask the person for the name
      and e-mail to sign their saves with, then set them with `git config` (local, this folder only).
    - No `CLAUDE.md` or `CLAUDE.local.md` anywhere in the project: one would make Claude Code ignore
      every `AGENTS.md`. If there is one, report it and ask; do not delete it yourself.
+   - The rulebook is loaded in this session: the heading `# AGENTS.md: the rulebook of this project`
+     is in your context without you opening the file. If it is not, the rules are not being followed.
+     Say so first, then find the cause: a `CLAUDE.md` in a folder above this one, Claude Code older
+     than 2.1.277, or the "Project instructions" setting limited to `CLAUDE.md`. Report what you
+     found and change nothing outside this folder. For the rest of this session, read `AGENTS.md`
+     yourself and follow it.
    - `git remote -v`. If there is none, say that work is saved on this computer only until a GitHub
      repository is connected, and offer to explain how.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
@@ -43,6 +53,7 @@ are written for it, so the person is not asked to approve raw commands.
    they will see, wait for their word, then check again. Never ask for a password or a token, and
    never type one for them; if they paste one, tell them to change it on GitHub.
 5. **Do not** change `.claude/settings.json` or `.githooks/pre-commit` to make a check pass: report it.
+   The executable flag in step 1 is the one repair allowed.
 
 Finish with a plain report, five lines at most: what works, what is missing, what to type next
 (`/share-work` to save, `/undo` to take back, `/lesson` to remember, `/tidy` to clean up).

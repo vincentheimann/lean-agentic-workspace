@@ -26,7 +26,7 @@ LICENSE                         the licence of the template
 .githooks/pre-commit            the guard that runs before every save
 .github/                        the guard's run on GitHub, the reviewer list (team mode), the signature image
 features/<name>/                all the work, one folder per topic
-connectors/<name>/              the outside tools the project uses, one folder per tool
+connectors/<service>.md         the outside services the project uses, one page per service
 .mcp.json                       the wiring of the connectors for Claude Code, once one is on
 ```
 All work lives in a feature folder. Nothing new goes at the root.
@@ -40,9 +40,11 @@ read it before touching a file of that feature. How to add, switch off or archiv
 `features/README.md`.
 
 ## Connectors
-One folder per outside tool under `connectors/` (a ticket tracker, a website, a mailbox). Each has
-its own `AGENTS.md` (scope, sign-in, wiring, data, rules, `## Lessons`): read it before using the
-tool. How to add or switch off one, and how its secret is kept: `connectors/README.md`.
+One page per outside service under `connectors/` (a ticket tracker, a website, a mailbox): how a
+colleague connects, who gives and removes the access, what data may pass, the rules of use and
+`## Lessons`. Read the page before using the service. Each person signs in as themselves
+(`/connect <service>`), and the project holds no secret. How to add or switch off one, and how a
+secret is kept: `connectors/README.md`.
 
 ## Memory
 Three places:

@@ -58,11 +58,10 @@ something `/setup` can fix. Empty = every step.
      (`gh api repos/{owner}/{repo}/rulesets --jq length` counts the rulesets): "prevented on this
      computer, detected on GitHub", or "also prevented on GitHub" with what does it (the secret
      check, a ruleset). Never ask the person which GitHub plan they have.
-   - Connectors (each folder under `connectors/` except `_template` and `_archive`): it has its
-     `AGENTS.md` with no `[FILL:` left and a row in the table of `connectors/README.md`, and its
-     wiring is where this assistant reads it (Claude Code: `.mcp.json`). Then say, one line per
-     connector, what this person does on this computer: sign in in the browser at the first use,
-     or put the named secret in the password store themselves. Never ask for the secret.
+   - Connectors (each page of `connectors/` except `README.md` and `_template.md`): it has no
+     `[FILL:` left and a row in the table of `connectors/README.md`, and its wiring is where this
+     assistant reads it (Claude Code: `.mcp.json`). Then show the status of this computer as
+     `/connect` with no service does, and say that `/connect <service>` connects one.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
    in one line what came in. Otherwise do not pull: say why (unsaved changes, no remote, a refused pull)
    and offer `/share-work` for unsaved changes.
@@ -89,8 +88,9 @@ something `/setup` can fix. Empty = every step.
        "Caustic and unpleasant": "Fine. Budget sheet saved, copy on GitHub. Try not to break
        anything before lunch."
    Then fill `AGENTS.md` § What this is and § Rules of this project ("None yet." when there is
-   none) and remove the "fills these lines" note. For each outside tool named, add a connector as
-   `connectors/README.md` § Add a connector says, and ask what data may pass through it. For a voice other
+   none) and remove the "fills these lines" note. For each outside tool named, add its page as
+   `connectors/README.md` § Add a connector says: ask who gives the access and what data may pass,
+   and leave `[VERIFY]` where a step has not been tried yet. For a voice other
    than the default, rewrite in `SOUL.md` only what the choice changes, and keep the rest:
    - every voice: `## Tone` and the formality sentence under `## Language`;
    - friend and caustic: write in `## Tone` that the humour never replaces a fact and stops when
@@ -119,4 +119,5 @@ Finish with a short checklist, one line per topic: saves (git, name and e-mail),
 safety settings, GitHub, connectors when there is one, and team when it is on. Start each line with **OK**, **Repaired** or
 **Needs you**, and add a reason only when it is not OK. Never write OK for a check that did not
 run: say that it did not. Then one line on what to type next
-(`/share-work` to save, `/undo` to take back, `/lesson` to remember, `/tidy` to clean up).
+(`/share-work` to save, `/undo` to take back, `/lesson` to remember, `/tidy` to clean up,
+`/connect` to reach an outside service).

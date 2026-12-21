@@ -40,7 +40,8 @@ another assistant can use them too: see [With another assistant](#with-another-a
 | `/lesson` | Remembers a lesson or an idea for next time. |
 | `/tidy` | Proposes a clean-up; nothing changes without your yes. |
 | "add a feature called budget" | Creates a new topic folder with its own context. |
-| "add a connector for Jira" | Creates a folder for an outside tool: how to sign in, what data may pass, its rules. |
+| `/connect jira` | Connects your computer to an outside service, one step at a time. `/connect` alone shows what is connected. |
+| "add a connector for Jira" | Creates the page of an outside service: how to connect, who gives the access, what data may pass. |
 
 Plain requests work too: "save my work on the budget", "undo my last change".
 
@@ -55,14 +56,15 @@ LICENSE              the licence of the template
 .githooks/           the guard that runs before every save
 .github/             the same guard, run by GitHub at every push; the reviewer list (team mode)
 features/<name>/     your work, one folder per topic
-connectors/<name>/   the outside tools the project uses, one folder per tool
+connectors/          the outside services the project uses, one page per service
 .mcp.json            the wiring of the connectors for Claude Code, once one is on
 ```
 
 All work goes in a folder under `features/`. Nothing new goes at the top level.
 
-An outside tool (a ticket tracker, a website) gets a folder under `connectors/`. Its password or
-key never enters the project: [connectors/README.md](connectors/README.md) says where it goes.
+An outside service (a ticket tracker, a website) gets a page under `connectors/`. Each person
+signs in as themselves and no password or key enters the project:
+[connectors/README.md](connectors/README.md) says how.
 
 The rulebook is named `AGENTS.md`, the name most AI assistants read, so the project is not tied to
 one of them. Do not add a `CLAUDE.md`: Claude Code would then stop reading `AGENTS.md`.
@@ -74,10 +76,10 @@ Only Claude Code has been tested. The core does not depend on it:
 
 | Part | Works with |
 |---|---|
-| The rulebook (`AGENTS.md`), the voice (`SOUL.md`), the memory files, the feature and connector folders | Any assistant that reads `AGENTS.md`: they are plain text. |
+| The rulebook (`AGENTS.md`), the voice (`SOUL.md`), the memory files, the feature folders and the connector pages | Any assistant that reads `AGENTS.md`: they are plain text. |
 | The guard (`.githooks/`) | No assistant needed: it only needs git. Claude Code switches it on by itself at the start of a session. |
 | The guard on GitHub (`.github/workflows/`) | No assistant needed: GitHub runs it at every push, also from a computer where the guard is off. It reports after the push, so a secret it finds must be withdrawn. |
-| The five commands (`.claude/skills/`) | Written in the open [Agent Skills](https://agentskills.io) format, but kept where Claude Code looks for them. Another assistant may need to be pointed at that folder. |
+| The six commands (`.claude/skills/`) | Written in the open [Agent Skills](https://agentskills.io) format, but kept where Claude Code looks for them. Another assistant may need to be pointed at that folder. |
 | The wiring of a connector (`.mcp.json`) | Claude Code reads this file. Another assistant has its own: ask it to wire the server the connector describes. |
 | Permissions, the block on opening secret files and the automatic-memory switch (`.claude/settings.json`) | Claude Code only. |
 
@@ -86,7 +88,7 @@ If your assistant does not run `/setup`, switch the guard on once by hand:
 
 ## How memory works
 - Lessons that apply everywhere live in `.claude/lessons-learned.md`.
-- Lessons for one topic or one outside tool live in that feature's or connector's `AGENTS.md`.
+- Lessons for one topic or one outside tool live in that feature's `AGENTS.md` or that connector's page.
 - Ideas not built yet live in `.claude/enhancements.md`.
 - The assistant proposes; you keep what you want with `/lesson`. Details: [AGENTS.md](AGENTS.md) § Memory.
 

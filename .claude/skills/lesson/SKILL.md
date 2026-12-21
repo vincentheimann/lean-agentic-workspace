@@ -8,8 +8,8 @@ File this into the project's memory: **$ARGUMENTS**
 
 Decide where it belongs (`AGENTS.md` § Memory):
 - **A lesson about one feature** goes into the `## Lessons` section of `features/<name>/AGENTS.md`.
-  It then loads only when a file of that feature is read. A lesson about one outside tool goes
-  the same way into `connectors/<name>/AGENTS.md`.
+  It then loads only when a file of that feature is read. A lesson about one outside service goes
+  the same way into its page, `connectors/<service>.md`.
 - **A lesson that applies everywhere** goes into `.claude/lessons-learned.md`, section `## Lessons`.
 - **An idea not built yet** goes into `.claude/enhancements.md`, section `## Candidates`, as
   `- [ ] <the idea>: <why it helps> · proposed [YYYY-MM-DD]`.

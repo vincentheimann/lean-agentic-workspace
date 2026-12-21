@@ -18,8 +18,9 @@ Then:
 1. Write it as **one short, dated bullet** (`[YYYY-MM-DD]`, today's date from `date`): the rule
    first, then the story in a few words if it helps. Point to the file that holds the facts rather
    than repeating them. If the feature has no `AGENTS.md` yet, copy `features/_template/AGENTS.md`.
-2. If it is in fact a lasting rule, propose it for `AGENTS.md` or the feature's `AGENTS.md` instead,
-   with who decided and the date, and remove any lesson it makes redundant.
+2. If it is in fact a lasting rule, propose it instead for `PROJECT.md` § Rules of this project, the
+   feature's `AGENTS.md` or the connector's page, with who decided and the date, and remove any
+   lesson it makes redundant. Never for the root `AGENTS.md`: it belongs to the template.
 3. Show the exact bullet and the file it went into, so the person can confirm.
 
 With no argument: scan this conversation for a lesson or an idea worth keeping and propose it

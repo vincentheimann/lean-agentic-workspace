@@ -30,13 +30,13 @@ are written for it, so the person is not asked to approve raw commands.
    branch and a pull request. Say which route and why, in one sentence.
 4. **Sync first, on both routes.** `git pull --ff-only` when a remote exists, before any branch is
    made. Refused or a conflict: stop and explain that someone else changed the same files; ask
-   what to do.
+   what to do. Branch route: now make the branch, `git switch -c <type>/<area>-<short-slug>`, so
+   the commit does not land on `main`, where the guard refuses it.
 5. **Commit.** Stage only the chosen files. Message `<type>: <area>: <what changed>` (`feat`, `fix`,
    `docs`, `chore`), present tense; details after a blank line when needed.
 6. **Push, only when a remote exists** (no remote: say the work is saved on this computer only).
    - Main route: `git push`.
-   - Branch route: `git switch -c <type>/<area>-<short-slug>` before the commit, then
-     `git push -u origin <branch>` and `gh pr create --title "<commit subject>" --body "<What / Why / Files>"`
+   - Branch route: `git push -u origin <branch>` and `gh pr create --title "<commit subject>" --body "<What / Why / Files>"`
      with `--reviewer <the name in .github/CODEOWNERS>`. If `gh` is not signed in, push the branch and
      say that `/setup` helps sign in; never sign in with someone else's account. Then `git switch main`,
      so the next save does not land on this branch.

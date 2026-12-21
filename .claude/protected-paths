@@ -8,6 +8,7 @@
 # any other line protects that exact file. Blank lines and lines starting with # are ignored.
 # Team defaults: remove the # in front of each line to switch them on.
 #AGENTS.md
+#PROJECT.md
 #SOUL.md
 #.claude/
 #.githooks/

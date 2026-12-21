@@ -1,7 +1,7 @@
 #!/bin/sh
 # The guard: git runs it before every commit. Git is the only thing it needs.
 # Check 1 refuses secrets, key files and a stray CLAUDE.md. Check 2 refuses a protected file on main (team mode).
-# The rules behind it: AGENTS.md, sections "Never" and "Alone or as a team".
+# The rules behind it: AGENTS.md, sections "Folder map", "Never" and "Alone or as a team".
 
 # staged: files added or changed (check 1). changed: those plus deleted ones (check 2).
 staged=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)
@@ -22,7 +22,7 @@ while IFS= read -r f; do
   base=${f##*/}
   case "$base" in
     CLAUDE.md|CLAUDE.local.md)
-      refuse "\"$f\" would make Claude Code ignore every AGENTS.md. The rulebook of this project is AGENTS.md: put the rule there." ;;
+      refuse "\"$f\" would make Claude Code ignore every AGENTS.md. A rule of the project goes in PROJECT.md, a rule of one feature in that feature's AGENTS.md." ;;
   esac
   if [ "$f" = ".claude/settings.local.json" ]; then
     refuse "\"$f\" holds personal settings. Leave it out of the save."

@@ -20,5 +20,6 @@ unless the person asks for another.
 - No raw tool output: say what it means.
 
 This file is about how the agents speak to the people of the project. The voice of what is written
-for others (a brand voice, a report style) belongs in the feature's own `AGENTS.md`; a personal
-project may say here that both are the same.
+for others (a brand voice, a report style) belongs in the feature's own `AGENTS.md`, or in
+`PROJECT.md` § Rules of this project when it applies to all the work; a personal project may say
+here that both are the same.

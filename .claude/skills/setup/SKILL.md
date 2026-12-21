@@ -2,14 +2,15 @@
 name: setup
 description: Check this project's setup on this computer, sync it, and at the first run fill in what the project is; then say what to do next. Use at the first run, on a new computer, when something seems wrong, or when the person asks whether everything is set up or works.
 argument-hint: "[check = only look and report, change nothing; empty = the full setup]"
-allowed-tools: Bash(git init -b main) Bash(git add --chmod=+x .githooks/pre-commit) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *) Bash(sh .claude/skills/setup/try-guard.sh)
+allowed-tools: Bash(git init -b main) Bash(chmod +x .githooks/pre-commit) Bash(git add --chmod=+x .githooks/pre-commit) Bash(git config core.hooksPath .githooks) Bash(git config user.name *) Bash(git config user.email *) Bash(sh .claude/skills/setup/try-guard.sh)
 ---
 
 The person may never have used git. Talk plainly, never ask them to run a git command or to edit
 a file, never show raw output: say what it means.
 
 Run every `git` and `gh` command through the Bash tool, on Windows too: this skill's permissions
-are written for it, so the person is not asked to approve raw commands.
+are written for it, so the routine commands of this skill do not ask the person. A command that
+changes something on GitHub is not among them: it still asks for the person's yes.
 
 Mode: **$ARGUMENTS**. With `check`, only look: do step 1 and the sign-in check of step 4, skip
 steps 2 and 3, repair nothing and ask nothing. Where a step says to set, add or ask, report it as
@@ -21,15 +22,20 @@ something `/setup` can fix. Empty = every step.
    - `git config core.hooksPath` is `.githooks`. If not, set it: `git config core.hooksPath .githooks`
      (one harmless local setting that switches the guard on).
    - The guard is saved as executable: `git ls-files -s .githooks/pre-commit` starts with `100755`.
-     Anything else (a folder copied on Windows loses the flag): `git add --chmod=+x .githooks/pre-commit`,
-     and say that this repair needs saving with `/share-work`. Without the flag the guard is silently
-     skipped on Mac and Linux.
+     Anything else (a folder copied on Windows loses the flag): run `chmod +x .githooks/pre-commit`
+     (the file on disk) and `git add --chmod=+x .githooks/pre-commit` (what git saves), and say that
+     this repair needs saving with `/share-work`. Without both, the guard is silently skipped on Mac
+     and Linux. A folder just made a repository prints nothing, because nothing is saved yet: that
+     is not a fault, the file is added with the flag at the first save.
    - The guard really refuses: `sh .claude/skills/setup/try-guard.sh`. In a throwaway folder,
      never in the project, it tries an ordinary save, key files, a token and a protected file,
      and prints `OK` or `FAILED` with the reason. On
      `FAILED`, say first that saves are not protected, or are blocked, until this is fixed.
    - `git config user.name` and `git config user.email` are set. If not, ask the person for the name
      and e-mail to sign their saves with, then set them with `git config` (local, this folder only).
+     At the first run (the `[FILL: ...]` markers are still in `PROJECT.md`), even when they are set:
+     say which name and e-mail will sign the saves and ask whether that is right, because on a shared
+     computer they may belong to someone else. If not, set the right ones for this folder only.
    - No `CLAUDE.md` or `CLAUDE.local.md` anywhere in the project: one would make Claude Code ignore
      every `AGENTS.md`. If there is one, report it and ask; do not delete it yourself.
    - The rulebook is loaded in this session: the heading `# AGENTS.md: the rulebook of this project`
@@ -59,13 +65,14 @@ something `/setup` can fix. Empty = every step.
      computer, detected on GitHub", or "also prevented on GitHub" with what does it (the secret
      check, a ruleset). Never ask the person which GitHub plan they have.
    - Connectors (each page of `connectors/` except `README.md` and `_template.md`): it has no
-     `[FILL:` left and a row in the table of `connectors/README.md`, and its wiring is where this
-     assistant reads it (Claude Code: `.mcp.json`). Then show the status of this computer as
-     `/connect` with no service does, and say that `/connect <service>` connects one.
+     `[FILL:` left, and its wiring is where this assistant reads it (Claude Code: `.mcp.json`).
+     Then show the status of this computer as `.claude/skills/connect/SKILL.md` § With no service
+     named describes, and say that
+     `/connect <service>` connects one.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
    in one line what came in. Otherwise do not pull: say why (unsaved changes, no remote, a refused pull)
    and offer `/share-work` for unsaved changes.
-3. **First run** (the `[FILL: ...]` markers are still in `AGENTS.md`). Ask in two rounds, because
+3. **First run** (the `[FILL: ...]` markers are still in `PROJECT.md`). Ask in two rounds, because
    a free answer and a choice need different forms.
    - **Facts, in plain words, no choice box.** Never invent options for a free answer. One short
      message, then wait for the reply:
@@ -79,26 +86,22 @@ something `/setup` can fix. Empty = every step.
      - *Alone or as a team?* "Alone" (the default) or "As a team". Team mode needs the project on
        GitHub: with no remote, do not ask, stay alone and say why. For a team, ask the reviewer's
        GitHub name afterwards, in plain words.
-     - *How should the assistant sound?* Four proposals, the most a choice box shows. Each
-       carries its sample sentence, so the person can hear it:
+     - *How should the assistant sound?* Two proposals, each with its sample sentence, so the
+       person can hear it:
        "Plain and short" (the default in `SOUL.md`): "Saved your budget sheet. It is on GitHub now."
-       "Like a friend": "Budget sheet saved, and there's a copy on GitHub, so your laptop is now
-       free to fall in a lake. Want to tackle the travel costs next?"
        "Brief and technical": "Committed and pushed features/budget/plan.md to main (1 file)."
-       "Caustic and unpleasant": "Fine. Budget sheet saved, copy on GitHub. Try not to break
-       anything before lunch."
-   Then fill `AGENTS.md` § What this is and § Rules of this project ("None yet." when there is
-   none) and remove the "fills these lines" note. For each outside tool named, add its page as
-   `connectors/README.md` § Add a connector says: ask who gives the access and what data may pass,
-   and leave `[VERIFY]` where a step has not been tried yet. For a voice other
-   than the default, rewrite in `SOUL.md` only what the choice changes, and keep the rest:
-   - every voice: `## Tone` and the formality sentence under `## Language`;
-   - friend and caustic: write in `## Tone` that the humour never replaces a fact and stops when
-     something failed or cannot be undone;
-   - caustic: also that the sarcasm teases and never insults the person, and that the work is
-     still done in full;
-   - technical: also the plain-words sentence under `## Who you are`; state there that technical
-     terms and git words are welcome, because the skills look for that sentence.
+   Then fill `PROJECT.md` § What this is and § Rules of this project ("None yet." when there is
+   none) and remove the "fills these lines" note. If a rule names a feature folder that does not
+   exist yet (for example "follow the brand voice in features/brand"), offer to add that feature, so
+   the rule does not point at nothing.
+   After the two rounds, one tool at a time, for each outside tool named, add its page as
+   `connectors/README.md` § Add a connector says: ask who gives the access and what data may pass.
+   Take the address of the service's server from the service's own documentation, never guess it,
+   and leave `[VERIFY]` on it until the first person has signed in, and where any other step has not
+   been tried yet. For "Brief and technical", rewrite in
+   `SOUL.md` only what the choice changes, and keep the rest: `## Tone`, the formality sentence
+   under `## Language`, and the plain-words sentence under `## Who you are`, where you state that
+   technical terms and git words are welcome, because the skills look for that sentence.
 
    For a team: remove the `#` in front of the default paths in `.claude/protected-paths` and
    create `.github/CODEOWNERS` with the line `* @<reviewer>`. The switch takes effect from the next
@@ -107,7 +110,9 @@ something `/setup` can fix. Empty = every step.
    without a pull request. Do not advise a ruleset: it would refuse every straight save
    (`README.md` § What is prevented and what is detected).
    Show what changed in a few lines.
-4. **Team mode only** (`.claude/protected-paths` lists a path): `gh auth status`. If not signed in,
+4. **Team mode only** (`.claude/protected-paths` lists a path): `gh --version`. If it fails, say that
+   the GitHub tool `gh` must be installed first (https://cli.github.com), and stop here. Then
+   `gh auth status`. If not signed in,
    the sign-in is the one step the person does themselves: they type `gh auth login` in a terminal,
    the browser opens, they sign in to GitHub as themselves and type the short code shown. Say what
    they will see, wait for their word, then check again. Never ask for a password or a token, and

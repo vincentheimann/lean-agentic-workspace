@@ -7,8 +7,8 @@ argument-hint: "[service, e.g. jira; empty = the status of this computer]"
 Connect: **$ARGUMENTS**
 
 The person may be a new, non-technical colleague. Talk plainly, one action at a time. Never ask
-them to edit a file or to run a git command. Each service has one page in `connectors/` (the table
-is in `connectors/README.md`). **The page is the procedure: this command adds no step of its own.**
+them to edit a file or to run a git command. Each service has one page in `connectors/`.
+**The page is the procedure: this command adds no step of its own.**
 
 ## Before everything else
 - **Never ask for, read, print, copy or store a password, a token, a code or a key.** The person
@@ -36,8 +36,9 @@ is in `connectors/README.md`). **The page is the procedure: this command adds no
 
 ## With no service named (`/connect`)
 Show a short table, one row per page of `connectors/`: the service, and its state on this computer
-read with the page's check. Use only a check that tests no live system, opens no sign-in and
-writes nothing; otherwise the row says "see its page". Then one line: "to connect or repair one,
+read with the page's check. Use only a check that reads the person's own account at the service;
+never one that opens a sign-in, writes anything or tests a live system the project works on (a
+server, a live website). Otherwise the row says "see its page". Then one line: "to connect or repair one,
 type `/connect <service>`".
 
 If a page turned out to be wrong or out of date, end with a `📌 Proposed lesson:` block.

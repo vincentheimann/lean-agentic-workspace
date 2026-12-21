@@ -1,9 +1,9 @@
 # <service>: connecting the project
 
 > The blank connector page. Copy it to `connectors/<service>.md` (lowercase: `/connect` finds a
-> page by its file name), fill every part and add the row to `connectors/README.md`. A part that
-> does not apply keeps its heading and says "Nothing here" and why. A fact nobody has checked yet
-> is written `[VERIFY]` with where to check it.
+> page by its file name), fill every part. A part that does not apply keeps its heading and says
+> "Nothing here" and why. A fact nobody has checked yet is written `[VERIFY]` with where to
+> check it.
 
 [FILL: one paragraph: what the project does through this service, and for whom]
 

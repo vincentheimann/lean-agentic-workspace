@@ -10,13 +10,16 @@ Run it here, in the main session: no agent, no report file. Read first; change n
 owner has answered.
 
 1. **List** the files: `git ls-files` (tracked) and `git ls-files --others --exclude-standard` (untracked).
-2. **Flag** what needs a look:
+2. **Flag** what needs a look. Skip what the template ships on purpose: `features/_template/`,
+   `connectors/_template.md` (they hold `[FILL:` by design), the two folder `README.md` files, and
+   anything under `features/_archive/` or `connectors/_archive/` (not expected to be complete).
    - scratch names: `_v2`, ` copy`, `(1)`, `.bak`, `-old`;
    - a file at the root or outside a feature that the folder map of `AGENTS.md` does not name;
    - identical copies (the same `git hash-object` value);
    - a feature folder without its `AGENTS.md`, a connector page with a `[FILL:` left in it;
    - a key file or a file of passwords (the names the guard refuses): propose to move it out of the project;
-   - lessons that repeat each other, or that were already made a rule in an `AGENTS.md`;
+   - lessons that repeat each other, or that were already made a rule in `PROJECT.md` or an
+     `AGENTS.md`;
    - an `AGENTS.md` above about 150 lines.
 3. **Propose** one numbered list, one row per file, each with one action: keep, rename, move, archive
    (to `features/_archive/`), delete. When the purpose of a file is unclear, propose keep and say so.

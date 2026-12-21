@@ -1,16 +1,13 @@
 # AGENTS.md: the rulebook of this project
 
-## What this is
-- **Project:** [FILL: project name]
-- **Purpose:** [FILL: what this project is for, in one or two sentences]
-- **Owner:** [FILL: the owner's name]
-- **Who else works in it:** [FILL: names and roles, or "no one, the owner works alone"]
+The rulebook of lean-agentic-workspace 1.0.0, the version of the template this copy came from.
+It belongs to the template: a project never edits it (see the folder map).
 
-## Rules of this project
-The rules that apply to all the work here, whatever the feature (a brand voice, a rule on data).
-[FILL: one rule per line, or "None yet."]
+## The project
+What this project is, who works in it and the rules for all its work are in `PROJECT.md`. Read
+it before the first reply; the line below loads it by itself where the assistant supports that.
 
-`/setup` fills these lines at the first run.
+@PROJECT.md
 
 ## Voice
 How the agents speak to the people of this project is in `SOUL.md`. Read it before the first
@@ -19,17 +16,36 @@ reply; the line below loads it by itself where the assistant supports that.
 @SOUL.md
 
 ## Folder map
+The project's own files, which its people write:
 ```
-README.md, AGENTS.md, SOUL.md   entry point, this rulebook, the voice
-LICENSE                         the licence of the template
-.claude/                        settings, memory, the alone/team switch, the skills
-.githooks/pre-commit            the guard that runs before every save
-.github/                        the guard's run on GitHub, the reviewer list (team mode), the signature image
-features/<name>/                all the work, one folder per topic
-connectors/<service>.md         the outside services the project uses, one page per service
-.mcp.json                       the wiring of the connectors for Claude Code, once one is on
+PROJECT.md, SOUL.md                 what the project is and its rules, the voice
+features/<name>/                    all the work, one folder per topic
+connectors/<service>.md             the outside services the project uses, one page per service
+features/_archive/, connectors/_archive/   where a switched-off feature or connector is moved
+.mcp.json                           the wiring of the connectors for Claude Code, once one is on
+.claude/protected-paths             the alone/team switch
+.github/CODEOWNERS                  the reviewer (team mode)
+.claude/lessons-learned.md          lessons that apply everywhere
+.claude/enhancements.md             ideas not built yet
+.gitignore                          what git leaves out; add the project's own files here
+.claude/settings.local.json         one person's own settings, never saved (the guard refuses it)
 ```
-All work lives in a feature folder. Nothing new goes at the root.
+The core, the template's own files:
+```
+AGENTS.md, README.md, LICENSE       this rulebook, the entry point, the licence of the template
+.gitattributes                      how git stores files
+.claude/settings.json               the safety settings
+.claude/skills/                     the commands
+.githooks/pre-commit                the guard that runs before every save
+.github/workflows/                  the same guard, run by GitHub at every push
+.github/signature.svg               the README's signature image
+features/README.md, _template/      how to add a feature, and its blank folder
+connectors/README.md, _template.md  how to add a connector, and its blank page
+```
+A project never edits the core: a newer template replaces it as a whole. What the project needs
+to say goes in its own files. The one exception is `.claude/settings.json`: a project that must
+change it does so knowingly, and carries its change over by hand when the template is updated.
+All work lives in a feature folder, and nothing is added at the root beyond what this map names.
 
 The rulebook is named `AGENTS.md` so that any assistant reads it. Never add a `CLAUDE.md` or a
 `CLAUDE.local.md`: Claude Code would then ignore every `AGENTS.md` of the project.
@@ -56,8 +72,9 @@ Three places:
 An agent proposes with a `📌 Proposed lesson:` or `📌 Proposed enhancement:` block and never edits
 memory itself; a human files it with `/lesson`. When the person corrects you, or the same mistake
 comes up twice, propose a lesson before the task ends. One lesson = one dated bullet, rule first.
-When a lesson hardens into a rule, it moves into this file or the feature's `AGENTS.md`, with who
-decided and the date, and the lesson is deleted. There is no separate decisions file.
+When a lesson hardens into a rule, it moves into `PROJECT.md` § Rules of this project, the
+feature's `AGENTS.md` or the connector's page, never into this file, with who decided and the
+date, and the lesson is deleted. There is no separate decisions file.
 
 ## Saving work
 - The agent commits on request only (`/share-work` or "save my work on X"), never unasked.

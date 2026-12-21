@@ -1,17 +1,20 @@
 # Runs the guard on GitHub at every push, so a copy of the project is checked even on a computer
 # where /setup never ran, and on any GitHub plan. It detects, it does not prevent: what it finds is
 # already on GitHub. It then fails and opens an issue for the reviewer, with what to do.
+# A second job, self-test, runs the guard's own test on Linux, macOS and Windows, to prove the guard
+# works on each. It is meant for the template itself, not for a project copied from it.
 name: guard
 on: push
-permissions:
-  contents: read
-  pull-requests: read
-  issues: write
+permissions: {}
 jobs:
   guard:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Check what was pushed
@@ -25,9 +28,9 @@ jobs:
           if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             # A first push, or one whose start is unknown: the whole project, secrets only.
             git checkout -q --orphan guard-run
-          elif [ "$GITHUB_REF_NAME" = main ] && [ "${reviewed:-0}" = 0 ]; then
-            # Straight to main, not through a pull request: protected files count too.
-            git checkout -q -B main && git reset -q --soft "$BEFORE"
+          elif { [ "$GITHUB_REF_NAME" = main ] || [ "$GITHUB_REF_NAME" = master ]; } && [ "${reviewed:-0}" = 0 ]; then
+            # Straight to the main version, not through a pull request: protected files count too.
+            git checkout -q -B "$GITHUB_REF_NAME" && git reset -q --soft "$BEFORE"
           else
             git reset -q --soft "$BEFORE"
           fi
@@ -39,3 +42,17 @@ jobs:
 
           A secret or a key that reached GitHub is no longer secret: withdraw it at the tool it belongs to and create a new one. A protected file that reached main without a review can be taken back with /undo." || true
           exit 1
+  self-test:
+    if: github.event.repository.is_template
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prove the guard works on this system
+        shell: bash
+        run: sh .claude/skills/setup/try-guard.sh

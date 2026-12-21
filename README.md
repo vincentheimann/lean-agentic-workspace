@@ -78,8 +78,8 @@ If your assistant does not run `/setup`, switch the guard on once by hand:
 - The assistant proposes; you keep what you want with `/lesson`. Details: [AGENTS.md](AGENTS.md) § Memory.
 
 ## Alone or as a team
-Alone, every save goes straight to the main version. As a team, changes to the rulebook and the
-settings go through a pull request that a reviewer approves first.
+Alone, every save goes straight to the main version. As a team, changes to the rulebook, the
+settings and the connectors go through a pull request that a reviewer approves first.
 
 ```mermaid
 flowchart TD

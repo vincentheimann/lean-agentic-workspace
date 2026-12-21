@@ -12,3 +12,5 @@
 #.claude/
 #.githooks/
 #.github/
+#connectors/
+#.mcp.json

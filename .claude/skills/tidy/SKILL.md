@@ -14,7 +14,7 @@ owner has answered.
    - scratch names: `_v2`, ` copy`, `(1)`, `.bak`, `-old`;
    - a file at the root or outside a feature that the folder map of `AGENTS.md` does not name;
    - identical copies (the same `git hash-object` value);
-   - a feature folder without its `AGENTS.md`;
+   - a feature or connector folder without its `AGENTS.md`;
    - lessons that repeat each other, or that were already made a rule in an `AGENTS.md`;
    - an `AGENTS.md` above about 150 lines.
 3. **Propose** one numbered list, one row per file, each with one action: keep, rename, move, archive

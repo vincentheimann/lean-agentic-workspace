@@ -39,7 +39,8 @@ something `/setup` can fix. Empty = every step.
      yourself and follow it.
    - The safety settings are intact: `.claude/settings.json` is valid JSON, `autoMemoryEnabled` is
      `false`, and `permissions.deny` blocks, for both `Bash` and `PowerShell`, every command that
-     `AGENTS.md` § Saving work says never to use. Report what is missing.
+     `AGENTS.md` § Saving work says never to use, and the reading of secret files (`Read(**/.env)`
+     and the lines after it). Report what is missing.
    - Team mode only (`.claude/protected-paths` lists a path): `.github/CODEOWNERS` exists and names
      a real reviewer on a line that is not a comment, not the `@<reviewer>` placeholder. If not, say
      that no reviewer is asked automatically, and offer to add the name through `/share-work`.

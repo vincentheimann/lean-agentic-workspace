@@ -26,7 +26,17 @@
       "PowerShell(git commit -n *)",
       "PowerShell(git *--no-verify*)",
       "PowerShell(git filter-branch *)",
-      "PowerShell(git filter-repo *)"
+      "PowerShell(git filter-repo *)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(!**/.env.example)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.pfx)",
+      "Read(**/*.p12)",
+      "Read(**/*.kdbx)",
+      "Read(**/id_rsa*)",
+      "Read(**/id_ed25519*)"
     ]
   }
 }

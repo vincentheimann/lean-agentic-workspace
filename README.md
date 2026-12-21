@@ -31,6 +31,7 @@ another assistant can use them too: see [With another assistant](#with-another-a
 | `/lesson` | Remembers a lesson or an idea for next time. |
 | `/tidy` | Proposes a clean-up; nothing changes without your yes. |
 | "add a feature called budget" | Creates a new topic folder with its own context. |
+| "add a connector for Jira" | Creates a folder for an outside tool: how to sign in, what data may pass, its rules. |
 
 Plain requests work too: "save my work on the budget", "undo my last change".
 
@@ -44,9 +45,13 @@ LICENSE              the licence of the template
 .claude/             settings, memory, the alone/team switch, the commands
 .githooks/           the guard that runs before every save
 features/<name>/     your work, one folder per topic
+connectors/<name>/   the outside tools the project uses, one folder per tool
 ```
 
 All work goes in a folder under `features/`. Nothing new goes at the top level.
+
+An outside tool (a ticket tracker, a website) gets a folder under `connectors/`. Its password or
+key never enters the project: [connectors/README.md](connectors/README.md) says where it goes.
 
 The rulebook is named `AGENTS.md`, the name most AI assistants read, so the project is not tied to
 one of them. Do not add a `CLAUDE.md`: Claude Code would then stop reading `AGENTS.md`.
@@ -58,7 +63,7 @@ Only Claude Code has been tested. The core does not depend on it:
 
 | Part | Works with |
 |---|---|
-| The rulebook (`AGENTS.md`), the voice (`SOUL.md`), the memory files, the feature folders | Any assistant that reads `AGENTS.md`: they are plain text. |
+| The rulebook (`AGENTS.md`), the voice (`SOUL.md`), the memory files, the feature and connector folders | Any assistant that reads `AGENTS.md`: they are plain text. |
 | The guard (`.githooks/`) | No assistant needed: it only needs git. |
 | The five commands (`.claude/skills/`) | Written in the open [Agent Skills](https://agentskills.io) format, but kept where Claude Code looks for them. Another assistant may need to be pointed at that folder. |
 | Permissions and the automatic-memory switch (`.claude/settings.json`) | Claude Code only. |

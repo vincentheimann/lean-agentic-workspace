@@ -22,6 +22,8 @@ LICENSE                         the licence of the template
 .githooks/pre-commit            the guard that runs before every save
 .github/                        the reviewer list (team mode), the README's signature image
 features/<name>/                all the work, one folder per topic
+connectors/<name>/              the outside tools the project uses, one folder per tool
+.mcp.json                       the wiring of the connectors for Claude Code, once one is on
 ```
 All work lives in a feature folder. Nothing new goes at the root.
 
@@ -33,11 +35,16 @@ One folder per topic under `features/`. Each has its own `AGENTS.md` (scope, rul
 read it before touching a file of that feature. How to add, switch off or archive one:
 `features/README.md`.
 
+## Connectors
+One folder per outside tool under `connectors/` (a ticket tracker, a website, a mailbox). Each has
+its own `AGENTS.md` (scope, sign-in, wiring, data, rules, `## Lessons`): read it before using the
+tool. How to add or switch off one, and how its secret is kept: `connectors/README.md`.
+
 ## Memory
 Three places:
 - `.claude/lessons-learned.md`: lessons that apply everywhere. Read it at the start of every
   session; the last line of this file loads it by itself where the assistant supports that.
-- a feature's `## Lessons`: lessons that apply only there.
+- a feature's or a connector's `## Lessons`: lessons that apply only there.
 - `.claude/enhancements.md`: ideas not built yet.
 
 An agent proposes with a `📌 Proposed lesson:` or `📌 Proposed enhancement:` block and never edits
@@ -67,6 +74,7 @@ When the guard refuses, follow its reason. Never work around it.
 
 ## Never
 - A password, token or key is never asked for, pasted, echoed or stored by a session, and never committed.
+- A secret lives outside this folder, and a session never opens or prints one (`connectors/README.md` § Secrets).
 - No invented fact, figure or quote: mark `[VERIFY]` instead.
 - Nothing deleted outside this folder without asking.
 - No personal data of other people in the repository without the owner's word.

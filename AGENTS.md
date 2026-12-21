@@ -6,6 +6,10 @@
 - **Owner:** [FILL: the owner's name]
 - **Who else works in it:** [FILL: names and roles, or "no one, the owner works alone"]
 
+## Rules of this project
+The rules that apply to all the work here, whatever the feature (a brand voice, a rule on data).
+[FILL: one rule per line, or "None yet."]
+
 `/setup` fills these lines at the first run.
 
 ## Voice
@@ -20,7 +24,7 @@ README.md, AGENTS.md, SOUL.md   entry point, this rulebook, the voice
 LICENSE                         the licence of the template
 .claude/                        settings, memory, the alone/team switch, the skills
 .githooks/pre-commit            the guard that runs before every save
-.github/                        the reviewer list (team mode), the README's signature image
+.github/                        the guard's run on GitHub, the reviewer list (team mode), the signature image
 features/<name>/                all the work, one folder per topic
 connectors/<name>/              the outside tools the project uses, one folder per tool
 .mcp.json                       the wiring of the connectors for Claude Code, once one is on

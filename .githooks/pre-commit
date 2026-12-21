@@ -1,6 +1,6 @@
 #!/bin/sh
 # The guard: git runs it before every commit. Git is the only thing it needs.
-# Check 1 refuses secrets and a stray CLAUDE.md. Check 2 refuses a protected file on main (team mode).
+# Check 1 refuses secrets, key files and a stray CLAUDE.md. Check 2 refuses a protected file on main (team mode).
 # The rules behind it: AGENTS.md, sections "Never" and "Alone or as a team".
 
 # staged: files added or changed (check 1). changed: those plus deleted ones (check 2).
@@ -13,24 +13,43 @@ refuse() {
   exit 1
 }
 
-# 1. Secrets: first by file name, then by what an added line holds.
+# 1. Secrets, three ways: by the name of the file, by its first bytes (a key file that was
+#    renamed), then by what an added line holds. Names are compared in lowercase: Cert.PFX counts.
+#    The same names are in .claude/settings.json (Read deny): the self-test
+#    (.claude/skills/setup/try-guard.sh) fails when the two lists differ.
 while IFS= read -r f; do
   [ -n "$f" ] || continue
   base=${f##*/}
   case "$base" in
-    .env.example) ;;
     CLAUDE.md|CLAUDE.local.md)
       refuse "\"$f\" would make Claude Code ignore every AGENTS.md. The rulebook of this project is AGENTS.md: put the rule there." ;;
-    .env|.env.*|*.pem|*.key|*.pfx|*.p12|*.kdbx|id_rsa*|id_ed25519*)
-      refuse "\"$f\" looks like a secret file. Leave it out of the save and keep it on this computer only." ;;
   esac
   if [ "$f" = ".claude/settings.local.json" ]; then
     refuse "\"$f\" holds personal settings. Leave it out of the save."
   fi
+  case "$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')" in
+    .env.example) ;;
+    .env|.env.*|.netrc|_netrc|.git-credentials|.pgpass|.htpasswd)
+      refuse "\"$f\" looks like a file of passwords. Leave it out of the save and keep it on this computer only." ;;
+    *.pfx|*.p12|*.pkcs12|*.pem|*.key|*.p8|*.pk8|*.ppk|*.pvk|*.jks|*.keystore|*.bks|*.kdbx|*.kdb|id_rsa*|id_ed25519*|id_ecdsa*|id_dsa*)
+      refuse "\"$f\" looks like a key file. Leave it out of the save and keep it on this computer only." ;;
+  esac
+  # The first bytes, written as hexadecimal: a key file keeps them whatever it is called.
+  case "$(git cat-file blob ":$f" 2>/dev/null | od -An -tx1 -N32 | tr -d ' \n')" in
+    3082????020103*|3080020103*) kind="a certificate with its private key (the format of .pfx and .p12)" ;;
+    30??02010[01]*|3081??02010[01]*|3082????02010[01]*|30*2a864886f70d01050d*) kind="a private key" ;;
+    feedfeed*|cececece*) kind="a Java key store" ;;
+    03d9a29a*) kind="a KeePass password store" ;;
+    1ef1b5b0*) kind="a Windows private key" ;;
+    *) kind= ;;
+  esac
+  [ -z "$kind" ] || refuse "\"$f\" is $kind, whatever its name. Leave it out of the save and keep it on this computer only."
   if git diff --cached -U0 -- "$f" | grep '^+' | grep -v '^+++' |
-    grep -Eq -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e 'ghp_[A-Za-z0-9]{36}' \
-      -e 'github_pat_[A-Za-z0-9_]{22,}' -e 'xox[abprs]-[A-Za-z0-9-]{10,}' \
-      -e 'sk-ant-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}'; then
+    grep -Eq -e '-----BEGIN [A-Z ]*PRIVATE KEY( BLOCK)?-----' -e 'PuTTY-User-Key-File-[0-9]' \
+      -e 'gh[pousr]_[A-Za-z0-9]{36}' -e 'github_pat_[A-Za-z0-9_]{22,}' -e 'glpat-[A-Za-z0-9_-]{20,}' \
+      -e 'xox[abprs]-[A-Za-z0-9-]{10,}' -e 'sk-ant-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}' \
+      -e 'AIza[0-9A-Za-z_-]{35}' -e 'ATATT3[A-Za-z0-9_=-]{20,}' -e 'sk_live_[A-Za-z0-9]{20,}' \
+      -e 'AccountKey=[A-Za-z0-9+/=]{40,}'; then
     refuse "\"$f\" holds what looks like a private key or a token. Remove it from the file, then save again."
   fi
 done <<EOF

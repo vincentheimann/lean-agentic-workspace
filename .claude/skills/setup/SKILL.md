@@ -24,8 +24,9 @@ something `/setup` can fix. Empty = every step.
      Anything else (a folder copied on Windows loses the flag): `git add --chmod=+x .githooks/pre-commit`,
      and say that this repair needs saving with `/share-work`. Without the flag the guard is silently
      skipped on Mac and Linux.
-   - The guard really refuses: `sh .claude/skills/setup/try-guard.sh`. It tries two saves in a
-     throwaway folder, never in the project, and prints `OK` or `FAILED` with the reason. On
+   - The guard really refuses: `sh .claude/skills/setup/try-guard.sh`. In a throwaway folder,
+     never in the project, it tries an ordinary save, key files, a token and a protected file,
+     and prints `OK` or `FAILED` with the reason. On
      `FAILED`, say first that saves are not protected, or are blocked, until this is fixed.
    - `git config user.name` and `git config user.email` are set. If not, ask the person for the name
      and e-mail to sign their saves with, then set them with `git config` (local, this folder only).
@@ -40,12 +41,28 @@ something `/setup` can fix. Empty = every step.
    - The safety settings are intact: `.claude/settings.json` is valid JSON, `autoMemoryEnabled` is
      `false`, and `permissions.deny` blocks, for both `Bash` and `PowerShell`, every command that
      `AGENTS.md` § Saving work says never to use, and the reading of secret files (`Read(**/.env)`
-     and the lines after it). Report what is missing.
+     and the lines after it). `hooks.SessionStart` still switches the guard on. Report what is missing.
    - Team mode only (`.claude/protected-paths` lists a path): `.github/CODEOWNERS` exists and names
      a real reviewer on a line that is not a comment, not the `@<reviewer>` placeholder. If not, say
      that no reviewer is asked automatically, and offer to add the name through `/share-work`.
    - `git remote -v`. If there is none, say that work is saved on this computer only until a GitHub
      repository is connected, and offer to explain how.
+   - With a GitHub remote and `gh` signed in: `gh api repos/{owner}/{repo} --jq .security_and_analysis`
+     shows whether GitHub's own secret check (secret scanning and push protection) is on. If it is
+     not, offer to switch it on. With the owner's yes: `gh api -X PATCH repos/{owner}/{repo}
+     -f "security_and_analysis[secret_scanning][status]=enabled"
+     -f "security_and_analysis[secret_scanning_push_protection][status]=enabled"`. If GitHub refuses,
+     say that it is free on public repositories and a paid option on private ones, and that the
+     guard still runs on GitHub at every push (`.github/workflows/guard.yml`).
+     Then name the level of protection in one line, from what GitHub answered
+     (`gh api repos/{owner}/{repo}/rulesets --jq length` counts the rulesets): "prevented on this
+     computer, detected on GitHub", or "also prevented on GitHub" with what does it (the secret
+     check, a ruleset). Never ask the person which GitHub plan they have.
+   - Connectors (each folder under `connectors/` except `_template` and `_archive`): it has its
+     `AGENTS.md` with no `[FILL:` left and a row in the table of `connectors/README.md`, and its
+     wiring is where this assistant reads it (Claude Code: `.mcp.json`). Then say, one line per
+     connector, what this person does on this computer: sign in in the browser at the first use,
+     or put the named secret in the password store themselves. Never ask for the secret.
 2. **Sync.** With a remote and a clean tree (`git status --short` empty): `git pull --ff-only`, then say
    in one line what came in. Otherwise do not pull: say why (unsaved changes, no remote, a refused pull)
    and offer `/share-work` for unsaved changes.
@@ -55,7 +72,9 @@ something `/setup` can fix. Empty = every step.
      message, then wait for the reply:
      what the project is for, in a sentence or two;
      what to call it (offer the folder's name);
-     who the owner is (offer the name the saves are signed with).
+     who the owner is (offer the name the saves are signed with);
+     which outside tools it will use, if any (a ticket tracker, a website, a mailbox);
+     any rule that applies to all the work, if any (a brand voice, a rule on data).
    - **Choices, in one choice box.** Every option is a complete answer that can be applied as it
      is. Never an option that only sends the person to "Other": the box offers that by itself.
      - *Alone or as a team?* "Alone" (the default) or "As a team". Team mode needs the project on
@@ -69,7 +88,9 @@ something `/setup` can fix. Empty = every step.
        "Brief and technical": "Committed and pushed features/budget/plan.md to main (1 file)."
        "Caustic and unpleasant": "Fine. Budget sheet saved, copy on GitHub. Try not to break
        anything before lunch."
-   Then fill `AGENTS.md` § What this is and remove its "fills these lines" note. For a voice other
+   Then fill `AGENTS.md` § What this is and § Rules of this project ("None yet." when there is
+   none) and remove the "fills these lines" note. For each outside tool named, add a connector as
+   `connectors/README.md` § Add a connector says, and ask what data may pass through it. For a voice other
    than the default, rewrite in `SOUL.md` only what the choice changes, and keep the rest:
    - every voice: `## Tone` and the formality sentence under `## Language`;
    - friend and caustic: write in `## Tone` that the humour never replaces a fact and stops when
@@ -81,9 +102,10 @@ something `/setup` can fix. Empty = every step.
 
    For a team: remove the `#` in front of the default paths in `.claude/protected-paths` and
    create `.github/CODEOWNERS` with the line `* @<reviewer>`. The switch takes effect from the next
-   save, so this first setup still saves straight to `main`. Tell the owner the one step that is
-   theirs, on GitHub: a ruleset on `main` that requires a pull request and a review from code
-   owners, plus push protection for secrets. Without the ruleset the review is a habit, not a rule.
+   save, so this first setup still saves straight to `main`. Tell the owner what protects the review:
+   the guard refuses on each computer, and GitHub reports to the reviewer what reached `main`
+   without a pull request. Do not advise a ruleset: it would refuse every straight save
+   (`README.md` § What is prevented and what is detected).
    Show what changed in a few lines.
 4. **Team mode only** (`.claude/protected-paths` lists a path): `gh auth status`. If not signed in,
    the sign-in is the one step the person does themselves: they type `gh auth login` in a terminal,
@@ -94,7 +116,7 @@ something `/setup` can fix. Empty = every step.
    The executable flag in step 1 is the one repair allowed.
 
 Finish with a short checklist, one line per topic: saves (git, name and e-mail), guard, rulebook,
-safety settings, GitHub, and team when it is on. Start each line with **OK**, **Repaired** or
+safety settings, GitHub, connectors when there is one, and team when it is on. Start each line with **OK**, **Repaired** or
 **Needs you**, and add a reason only when it is not OK. Never write OK for a check that did not
 run: say that it did not. Then one line on what to type next
 (`/share-work` to save, `/undo` to take back, `/lesson` to remember, `/tidy` to clean up).

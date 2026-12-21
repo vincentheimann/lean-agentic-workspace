@@ -1,5 +1,8 @@
 {
   "autoMemoryEnabled": false,
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "git config core.hooksPath .githooks" }] }]
+  },
   "permissions": {
     "allow": [
       "Bash(git fetch:*)",
@@ -30,13 +33,29 @@
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(!**/.env.example)",
-      "Read(**/*.pem)",
-      "Read(**/*.key)",
+      "Read(**/.netrc)",
+      "Read(**/_netrc)",
+      "Read(**/.git-credentials)",
+      "Read(**/.pgpass)",
+      "Read(**/.htpasswd)",
       "Read(**/*.pfx)",
       "Read(**/*.p12)",
+      "Read(**/*.pkcs12)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p8)",
+      "Read(**/*.pk8)",
+      "Read(**/*.ppk)",
+      "Read(**/*.pvk)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/*.bks)",
       "Read(**/*.kdbx)",
+      "Read(**/*.kdb)",
       "Read(**/id_rsa*)",
-      "Read(**/id_ed25519*)"
+      "Read(**/id_ed25519*)",
+      "Read(**/id_ecdsa*)",
+      "Read(**/id_dsa*)"
     ]
   }
 }

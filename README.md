@@ -1,12 +1,21 @@
 # Lean agentic workspace
 
 A starting point for any project you run with an AI assistant, on your own or with a team.
-It gives the assistant a short rulebook, a memory that stays tidy, one folder per topic, and a few
-commands so that nobody has to learn git. A small guard stops secrets and unreviewed changes
+It gives the assistant a short rulebook, a memory that stays tidy, one folder per topic and per
+outside tool, and a few commands so that nobody has to learn git. A small guard stops secrets and unreviewed changes
 before they are saved.
 
 Built and tested with Claude Code. The rulebook, the memory and the guard are plain files, so
 another assistant can use them too: see [With another assistant](#with-another-assistant).
+
+## What it is for
+- **Vision:** any team, in any business, works with an AI assistant safely, without learning the
+  tooling beneath.
+- **Mission:** the smallest set of files that gives an assistant rules, a memory and guard rails,
+  which a team shapes to its business by adding folders, never by changing the core.
+- **Not its job:** the content of a business, and the controls that belong to an organisation.
+- **Its limit:** it protects on whatever GitHub plan a team has, and says plainly what it prevents
+  and what it only detects. Adding something means asking what can go.
 
 ## Start a new project
 1. On GitHub, click **Use this template** (or simply copy this folder).
@@ -44,8 +53,10 @@ SOUL.md              how the assistant speaks to you
 LICENSE              the licence of the template
 .claude/             settings, memory, the alone/team switch, the commands
 .githooks/           the guard that runs before every save
+.github/             the same guard, run by GitHub at every push; the reviewer list (team mode)
 features/<name>/     your work, one folder per topic
 connectors/<name>/   the outside tools the project uses, one folder per tool
+.mcp.json            the wiring of the connectors for Claude Code, once one is on
 ```
 
 All work goes in a folder under `features/`. Nothing new goes at the top level.
@@ -64,16 +75,18 @@ Only Claude Code has been tested. The core does not depend on it:
 | Part | Works with |
 |---|---|
 | The rulebook (`AGENTS.md`), the voice (`SOUL.md`), the memory files, the feature and connector folders | Any assistant that reads `AGENTS.md`: they are plain text. |
-| The guard (`.githooks/`) | No assistant needed: it only needs git. |
+| The guard (`.githooks/`) | No assistant needed: it only needs git. Claude Code switches it on by itself at the start of a session. |
+| The guard on GitHub (`.github/workflows/`) | No assistant needed: GitHub runs it at every push, also from a computer where the guard is off. It reports after the push, so a secret it finds must be withdrawn. |
 | The five commands (`.claude/skills/`) | Written in the open [Agent Skills](https://agentskills.io) format, but kept where Claude Code looks for them. Another assistant may need to be pointed at that folder. |
-| Permissions and the automatic-memory switch (`.claude/settings.json`) | Claude Code only. |
+| The wiring of a connector (`.mcp.json`) | Claude Code reads this file. Another assistant has its own: ask it to wire the server the connector describes. |
+| Permissions, the block on opening secret files and the automatic-memory switch (`.claude/settings.json`) | Claude Code only. |
 
 If your assistant does not run `/setup`, switch the guard on once by hand:
 `git config core.hooksPath .githooks`.
 
 ## How memory works
 - Lessons that apply everywhere live in `.claude/lessons-learned.md`.
-- Lessons for one topic live in that feature's `AGENTS.md`.
+- Lessons for one topic or one outside tool live in that feature's or connector's `AGENTS.md`.
 - Ideas not built yet live in `.claude/enhancements.md`.
 - The assistant proposes; you keep what you want with `/lesson`. Details: [AGENTS.md](AGENTS.md) § Memory.
 
@@ -97,13 +110,24 @@ flowchart TD
 To switch: type `/setup` and answer the question, or do it by hand: remove the `#` in front of the
 paths in `.claude/protected-paths` and name the reviewer in `.github/CODEOWNERS` (`* @their-github-name`).
 
-One step is yours, on GitHub: add a ruleset on `main` that requires a pull request and a review
-from code owners. Without it the review is a habit, not a rule: the guard only runs on each
-person's own computer. Switch on push protection too, so a secret that slips past the guard is
-stopped at GitHub.
+### What is prevented and what is detected
+
+| Risk | On your computer | On GitHub, on any plan | On GitHub, as an organisation's choice |
+|---|---|---|---|
+| A secret or a key file in a save | **Prevented:** the guard refuses the save. | **Detected:** the guard runs at every push and reports it. | **Prevented:** GitHub's own secret check, free on public repositories and a paid option on private ones. `/setup` offers to switch it on. |
+| A protected file changed without a review (team mode) | **Prevented:** the guard refuses it on the main version. | **Detected:** the run fails and opens an issue for the reviewer. | **Prevented:** a ruleset that requires a pull request. |
+
+Detected means after the fact. On a private repository without the paid option, a secret pushed
+from a computer where the guard is off reaches GitHub before anyone is told: it must then be
+withdrawn at the tool it belongs to. `/setup` says in one line which level a project has.
+
+A ruleset on `main` that requires a pull request covers every change, whatever the file: with it,
+GitHub refuses every straight save. An organisation that wants it also lists everything in
+`.claude/protected-paths`, so that every save takes the pull request route.
 
 ## Make it yours
 - `AGENTS.md` § What this is: the project, its purpose, the owner, who else works in it.
+- `AGENTS.md` § Rules of this project: what applies to all the work (a brand voice, a rule on data).
 - `SOUL.md`: how the assistant should speak to you.
 
 Everything else can stay as it is.

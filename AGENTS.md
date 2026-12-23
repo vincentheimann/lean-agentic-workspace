@@ -1,6 +1,6 @@
 # AGENTS.md: the rulebook of this project
 
-The rulebook of lean-agentic-workspace 1.1.0, the version of the template this copy came from.
+The rulebook of lean-agentic-workspace 1.2.0, the version of the template this copy came from.
 It belongs to the template: a project never edits it (see the folder map).
 
 ## The project

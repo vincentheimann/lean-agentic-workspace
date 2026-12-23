@@ -25,6 +25,13 @@ another assistant can use them too: see [With another assistant](#with-another-a
 4. Type `/setup`. At the first run it asks what the project is for, whether you work alone or as a
    team, and how the assistant should sound, then fills in the rest.
 
+Or open an empty folder with the assistant you already use, and give it this:
+```
+Start a new project in this folder from the template
+https://github.com/vincentheimann/lean-agentic-workspace: copy its files here without its
+.git folder, then follow .claude/skills/setup/SKILL.md.
+```
+
 ## Add it to an existing project
 1. Copy the template's files into the project's folder, without its `.git` folder and without
    replacing a file that is already there.
@@ -36,6 +43,13 @@ another assistant can use them too: see [With another assistant](#with-another-a
 4. Put the project's code repositories under `repos/`, and move any password or key out of the folder.
 5. Open the folder in Claude Code and type `/setup`. It makes the folder a repository when it is
    not one yet, and says what is still missing.
+
+Or open the project's folder with the assistant you already use, and give it this:
+```
+Add the template https://github.com/vincentheimann/lean-agentic-workspace to this project:
+follow "Add it to an existing project" in its README.md, then .claude/skills/setup/SKILL.md.
+Ask me before you replace, move or delete a file of mine.
+```
 
 ## What you need
 - **Git**

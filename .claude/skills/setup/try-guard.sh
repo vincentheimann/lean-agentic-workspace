@@ -53,8 +53,10 @@ printf 'token: %s%s\n' "$t" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa > token.txt
 refused token.txt "a token in a line"
 
 # The guard and the settings must name the same secret files. A * in a name stands for x here.
+# An entry with a / after the leading **/ names a folder a project closed (Read(**/.secrets/**)),
+# not a file name: it is left out, because the guard goes by the name of a file.
 set -f
-denied=$(sed -n 's/.*"Read(\*\*\/\([^!)]*\))".*/\1/p' "$root/.claude/settings.json")
+denied=$(sed -n 's/.*"Read(\*\*\/\([^!)/]*\))".*/\1/p' "$root/.claude/settings.json")
 named=$(sed -n 's/^ *\([.*_a-z0-9-]*|[.*_a-z0-9|-]*\))$/\1/p' "$root/.githooks/pre-commit" | tr '|' '\n')
 [ -n "$denied" ] && [ -n "$named" ] || fail "the lists of secret files could not be read"
 for p in $denied; do

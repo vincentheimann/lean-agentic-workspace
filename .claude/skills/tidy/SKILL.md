@@ -13,6 +13,8 @@ owner has answered.
 2. **Flag** what needs a look. Skip what the template ships on purpose: `features/_template/`,
    `connectors/_template.md` (they hold `[FILL:` by design), the two folder `README.md` files, and
    anything under `features/_archive/` or `connectors/_archive/` (not expected to be complete).
+   Never look into `repos/`: each folder there is a code repository with its own rules, which
+   this pass neither lists nor changes.
    - scratch names: `_v2`, ` copy`, `(1)`, `.bak`, `-old`;
    - a file at the root or outside a feature that the folder map of `AGENTS.md` does not name;
    - identical copies (the same `git hash-object` value);

@@ -1,6 +1,6 @@
 # AGENTS.md: the rulebook of this project
 
-The rulebook of lean-agentic-workspace 1.0.0, the version of the template this copy came from.
+The rulebook of lean-agentic-workspace 1.1.0, the version of the template this copy came from.
 It belongs to the template: a project never edits it (see the folder map).
 
 ## The project
@@ -22,6 +22,7 @@ PROJECT.md, SOUL.md                 what the project is and its rules, the voice
 features/<name>/                    all the work, one folder per topic
 connectors/<service>.md             the outside services the project uses, one page per service
 features/_archive/, connectors/_archive/   where a switched-off feature or connector is moved
+repos/<name>/                       the project's code repositories, each a git repository of its own, left out of this one
 .mcp.json                           the wiring of the connectors for Claude Code, once one is on
 .claude/protected-paths             the alone/team switch
 .github/CODEOWNERS                  the reviewer (team mode)
@@ -45,7 +46,8 @@ connectors/README.md, _template.md  how to add a connector, and its blank page
 A project never edits the core: a newer template replaces it as a whole. What the project needs
 to say goes in its own files. The one exception is `.claude/settings.json`: a project that must
 change it does so knowingly, and carries its change over by hand when the template is updated.
-All work lives in a feature folder, and nothing is added at the root beyond what this map names.
+All work lives in a feature folder, code in a repository under `repos/`, and nothing is added at
+the root beyond what this map names.
 
 The rulebook is named `AGENTS.md` so that any assistant reads it. Never add a `CLAUDE.md` or a
 `CLAUDE.local.md`: Claude Code would then ignore every `AGENTS.md` of the project.
@@ -61,6 +63,16 @@ colleague connects, who gives and removes the access, what data may pass, the ru
 `## Lessons`. Read the page before using the service. Each person signs in as themselves
 (`/connect <service>`), and the project holds no secret. How to add or switch off one, and how a
 secret is kept: `connectors/README.md`.
+
+## Code repositories
+A project with code repositories of its own keeps each clone under `repos/<name>/`. Each is a git
+repository of its own, with its own remote, history and rules, and this one leaves the folder out
+(`.gitignore`).
+- A git command for one names it: `git -C repos/<name> ...`. A bare `git` at the root acts on this
+  repository only.
+- Inside one, its own rulebook says how to work and how to save. § Memory and § Saving work of
+  this file apply to this repository only; § Never holds everywhere.
+- `/share-work` and `/tidy` never look into `repos/`.
 
 ## Memory
 Three places:

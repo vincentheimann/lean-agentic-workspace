@@ -10,6 +10,10 @@ Save and share the work on: **$ARGUMENTS**
 Run this only because the person asked, in this conversation, to save, commit, push or share work.
 Never start it on your own initiative, never as a follow-up to finishing a task.
 
+This saves the files of this repository only and never looks into `repos/`. Work that lives in a
+code repository there is saved by that repository's own rules (`AGENTS.md` § Code repositories):
+when the person asks to save such work, say so, and do not save it from here.
+
 Talk plainly, unless `SOUL.md` says that technical terms and git words are welcome. Never ask the
 person to run a git command, never paste raw git output. The rules are
 in `AGENTS.md` § Saving work; the guard `.githooks/pre-commit` enforces part of them. If it refuses,

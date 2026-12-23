@@ -59,6 +59,7 @@ LICENSE              the licence of the template
 .github/             the same guard, run by GitHub at every push; the reviewer list (team mode)
 features/<name>/     your work, one folder per topic
 connectors/          the outside services the project uses, one page per service
+repos/<name>/        your code repositories, when the project has some; each keeps its own history
 .mcp.json            the wiring of the connectors for Claude Code, once one is on
 ```
 

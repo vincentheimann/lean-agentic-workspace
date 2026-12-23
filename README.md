@@ -25,6 +25,18 @@ another assistant can use them too: see [With another assistant](#with-another-a
 4. Type `/setup`. At the first run it asks what the project is for, whether you work alone or as a
    team, and how the assistant should sound, then fills in the rest.
 
+## Add it to an existing project
+1. Copy the template's files into the project's folder, without its `.git` folder and without
+   replacing a file that is already there.
+2. Where a file of yours has the same name, keep yours and bring over what is missing: your
+   `README.md` stays, your `.gitignore` gets the template's lines, your `.claude/settings.json`
+   gets the template's entries.
+3. Move the rules of a `CLAUDE.md` into `PROJECT.md`, then remove it: with it, Claude Code would
+   not read `AGENTS.md`.
+4. Put the project's code repositories under `repos/`, and move any password or key out of the folder.
+5. Open the folder in Claude Code and type `/setup`. It makes the folder a repository when it is
+   not one yet, and says what is still missing.
+
 ## What you need
 - **Git**
 - **An AI assistant.** Built with Claude Code, the only one it has been used with.
@@ -65,6 +77,10 @@ repos/<name>/        your code repositories, when the project has some; each kee
 
 All work goes in a folder under `features/`. Nothing is added at the top level beyond what the
 folder map in [AGENTS.md](AGENTS.md) names.
+
+A project that has code keeps each of its repositories under `repos/`. Each one keeps its own
+history and its own rules, and the commands of this template leave it alone:
+[AGENTS.md](AGENTS.md) § Code repositories says how the two live together.
 
 An outside service (a ticket tracker, a website) gets a page under `connectors/`. Each person
 signs in as themselves and no password or key enters the project:
@@ -150,6 +166,7 @@ dates are the day it was last checked. Claude Code is the only assistant that wa
 | With Claude Code, the guard is switched on by itself at the start of a session | Enforced by a Claude Code setting | Not tested yet: it first runs at the start of a new session. | not yet |
 | A connector that signs in in the browser (the Jira example) | Advice, in the connector's page | The server's address answers and asks for a sign-in, and the same wiring works in another project of the author. Not tried from a copy of this template. | 2026-12-21 |
 | The first run of `/setup` changes only the project's own files | A command of Claude Code | Rehearsed once in a throwaway copy, by an assistant playing a marketing team, without GitHub: it filled `PROJECT.md`, wrote one connector page and the wiring file, and repaired the guard's executable mark. No other core file changed. | 2026-12-21 |
+| The template can be added to an existing project, with its code repositories under `repos/`, apart from the project's own history | Advice in this page and in the rulebook, plus one line in `.gitignore` that keeps the repositories out of a save | Done once by hand, in an existing project with two repositories, before these steps were written; reported by that project's assistant and not checked from here. The steps as written, and that `/share-work` and `/tidy` leave `repos/` alone, were not tested. | 2026-12-23 |
 | `/undo`, `/lesson`, `/tidy`, `/connect` | A command of Claude Code | Not tested in this version. `/connect` has had no real connector page to walk through. | not yet |
 | Another assistant than Claude Code, and the first hour of a non-technical person, from nothing to a first save | Advice | Not tested. | not yet |
 | The assistant follows the rulebook (`AGENTS.md`) | Advice | Nothing forces an assistant to follow a text. The guard and the settings exist for what must not depend on it. | not applicable |
@@ -163,6 +180,7 @@ These files are yours:
   voice, a rule on data). `/setup` fills it at the first run.
 - `SOUL.md`: how the assistant should speak to you.
 - `features/<name>/` and `connectors/<service>.md`: your work and your outside services.
+- `repos/<name>/`: your code repositories, when the project has some.
 - `.claude/lessons-learned.md` and `.claude/enhancements.md`: the memory, filled with `/lesson`.
 - `.claude/protected-paths`, `.github/CODEOWNERS` and `.mcp.json`: the team switch, the reviewer
   and the wiring of the connectors.

@@ -1,0 +1,27 @@
+# Proves that the guard works on Linux, macOS and Windows, by running its own test on each.
+# It runs only when something it tests has changed: the guard, the test, the settings or this
+# file. It is meant for the template itself: in a project copied from it, the job is skipped.
+name: self-test
+on:
+  push:
+    paths:
+      - .githooks/**
+      - .claude/skills/setup/try-guard.sh
+      - .claude/settings.json
+      - .github/workflows/self-test.yml
+permissions: {}
+jobs:
+  self-test:
+    if: github.event.repository.is_template
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prove the guard works on this system
+        shell: bash
+        run: sh .claude/skills/setup/try-guard.sh

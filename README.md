@@ -164,14 +164,14 @@ GitHub refuses every straight save. An organisation that wants it also lists eve
 `.claude/protected-paths`, so that every save takes the pull request route.
 
 ## What is proven
-![The guard's test on GitHub](https://github.com/vincentheimann/lean-agentic-workspace/actions/workflows/guard.yml/badge.svg)
+![The guard's test on GitHub](https://github.com/vincentheimann/lean-agentic-workspace/actions/workflows/self-test.yml/badge.svg)
 
 Every promise of this template is either enforced, tested, or marked here as not proven. The
 dates are the day it was last checked. Claude Code is the only assistant that was used.
 
 | Promise | How it is held | Proof | Last checked |
 |---|---|---|---|
-| A secret or a key file is refused at a save | Enforced on the computer, by the guard | The guard's self-test, which GitHub runs on Linux, macOS and Windows at every push to the template (the badge above shows its last result). A test with real keys made with OpenSSL on Windows: 17 of 17 key and password files refused, including 9 real keys under neutral names, and 9 of 9 ordinary files let through (public certificates, a public key, office files, text). That test was run once, on 21 December 2026, and its files were not kept, so it cannot be rerun from the project; the self-test is what is rerun at every push. | 2026-12-21 |
+| A secret or a key file is refused at a save | Enforced on the computer, by the guard | The guard's self-test, which GitHub runs on Linux, macOS and Windows at every push to the template that changes the guard, its test or the settings (the badge above shows its last result). A test with real keys made with OpenSSL on Windows: 17 of 17 key and password files refused, including 9 real keys under neutral names, and 9 of 9 ordinary files let through (public certificates, a public key, office files, text). That test was run once, on 21 December 2026, and its files were not kept, so it cannot be rerun from the project; the self-test is what is rerun at each of those pushes. | 2026-12-21 |
 | In team mode, a protected file does not reach the main version without a review | Enforced on the computer (the guard refuses it), detected on GitHub | The self-test covers the refusal on the main version and the pass on a branch. The pull request route of `/share-work` was not tested in this version. | 2026-12-21 |
 | Every push is checked again on GitHub, on any plan | Detected, not prevented | The passing case was seen on GitHub, on real pushes. The failing case (the run fails and opens an issue for the reviewer) was rehearsed on a computer with a stand-in for GitHub's answers. It has not yet been seen on GitHub. | 2026-12-21 |
 | With Claude Code, the assistant cannot open the usual secret files | Enforced by Claude Code settings. Claude Code's own documentation calls this best effort for shell commands, so it is not a wall. | A test file named like a secret was refused both through the file tool and through a shell command, on Windows. | 2026-12-21 |

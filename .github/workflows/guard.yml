@@ -1,8 +1,7 @@
 # Runs the guard on GitHub at every push, so a copy of the project is checked even on a computer
 # where /setup never ran, and on any GitHub plan. It detects, it does not prevent: what it finds is
 # already on GitHub. It then fails and opens an issue for the reviewer, with what to do.
-# A second job, self-test, runs the guard's own test on Linux, macOS and Windows, to prove the guard
-# works on each. It is meant for the template itself, not for a project copied from it.
+# The guard's own test has its own file, self-test.yml, and runs only when the guard changes.
 name: guard
 on: push
 permissions: {}
@@ -42,17 +41,3 @@ jobs:
 
           A secret or a key that reached GitHub is no longer secret: withdraw it at the tool it belongs to and create a new one. A protected file that reached main without a review can be taken back with /undo." || true
           exit 1
-  self-test:
-    if: github.event.repository.is_template
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Prove the guard works on this system
-        shell: bash
-        run: sh .claude/skills/setup/try-guard.sh

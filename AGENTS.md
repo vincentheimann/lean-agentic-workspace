@@ -38,7 +38,7 @@ AGENTS.md, README.md, LICENSE       this rulebook, the entry point, the licence 
 .claude/settings.json               the safety settings
 .claude/skills/                     the commands
 .githooks/pre-commit                the guard that runs before every save
-.github/workflows/                  the same guard, run by GitHub at every push
+.github/workflows/                  the same guard, run by GitHub at every push, and the guard's own test
 .github/signature.svg               the README's signature image
 features/README.md, _template/      how to add a feature, and its blank folder
 connectors/README.md, _template.md  how to add a connector, and its blank page

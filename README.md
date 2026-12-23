@@ -94,7 +94,7 @@ folder map in [AGENTS.md](AGENTS.md) names.
 
 A project that has code keeps each of its repositories under `repos/`. Each one keeps its own
 history and its own rules, and the commands of this template leave it alone:
-[AGENTS.md](AGENTS.md) § Code repositories says how the two live together.
+[repos/README.md](repos/README.md) says how to add one.
 
 An outside service (a ticket tracker, a website) gets a page under `connectors/`. Each person
 signs in as themselves and no password or key enters the project:

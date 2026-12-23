@@ -11,7 +11,7 @@ owner has answered.
 
 1. **List** the files: `git ls-files` (tracked) and `git ls-files --others --exclude-standard` (untracked).
 2. **Flag** what needs a look. Skip what the template ships on purpose: `features/_template/`,
-   `connectors/_template.md` (they hold `[FILL:` by design), the two folder `README.md` files, and
+   `connectors/_template.md` (they hold `[FILL:` by design), the three folder `README.md` files, and
    anything under `features/_archive/` or `connectors/_archive/` (not expected to be complete).
    Never look into `repos/`: each folder there is a code repository with its own rules, which
    this pass neither lists nor changes.

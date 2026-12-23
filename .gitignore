@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
-/repos/
+/repos/*
+!/repos/README.md
 .DS_Store
 Thumbs.db

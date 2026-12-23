@@ -42,6 +42,7 @@ AGENTS.md, README.md, LICENSE       this rulebook, the entry point, the licence 
 .github/signature.svg               the README's signature image
 features/README.md, _template/      how to add a feature, and its blank folder
 connectors/README.md, _template.md  how to add a connector, and its blank page
+repos/README.md                     how to add a code repository
 ```
 A project never edits the core: a newer template replaces it as a whole. What the project needs
 to say goes in its own files. The one exception is `.claude/settings.json`: a project that must
@@ -66,8 +67,8 @@ secret is kept: `connectors/README.md`.
 
 ## Code repositories
 A project with code repositories of its own keeps each clone under `repos/<name>/`. Each is a git
-repository of its own, with its own remote, history and rules, and this one leaves the folder out
-(`.gitignore`).
+repository of its own, with its own remote, history and rules, and this one leaves the clones out
+(`.gitignore`). How to add or remove one: `repos/README.md`.
 - A git command for one names it: `git -C repos/<name> ...`. A bare `git` at the root acts on this
   repository only.
 - Inside one, its own rulebook says how to work and how to save. § Memory and § Saving work of
